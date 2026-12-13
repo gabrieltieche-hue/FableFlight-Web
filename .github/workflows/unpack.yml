@@ -1,0 +1,23 @@
+name: Unpack site
+on:
+  push:
+    branches: [main]
+    paths: ['site.zip.part*']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish site files
+        run: |
+          if [ ! -f site.zip.part00 ]; then echo "no parts, skip"; exit 0; fi
+          cat site.zip.part* > site.zip
+          unzip -o -q site.zip
+          rm -f site.zip site.zip.part*
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publier FableFlight navigateur [skip ci]"
+          git push
