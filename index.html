@@ -149,6 +149,10 @@ window.FableShell = {
     if (label) statusEl.textContent = label;
   },
   setDetail: function (text) { detailEl.textContent = text || ''; },
+  /* Préparation du vol étalée (petit GPU) : réafficher l'overlay de
+     progression sans toucher au mode des contrôles tactiles. */
+  showPrep: function () { loadingEl.style.display = 'flex'; },
+  hidePrep: function () { loadingEl.style.display = 'none'; },
   hideLoading: function () {
     loadingEl.style.display = 'none';
     /* Menu affiché : contrôles de vol masqués, barre menu tactile seule
