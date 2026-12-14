@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonde WebGPU — FableFlight</title>
+<style>
+  :root{
+    --bg:#0f141a; --surface:#171e27; --surface2:#1d2733; --border:#2a3644;
+    --text:#e8eef4; --muted:#9fb0c0; --accent:#2e7df6;
+    --ok:#2ea86a; --ko:#d9534f; --warn:#d9a441;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:19px; line-height:1.55;
+  }
+  main{max-width:960px; margin:0 auto; padding:24px 18px 56px}
+  h1{font-size:32px; line-height:1.2; margin:8px 0 6px}
+  h2{font-size:24px; margin:0 0 14px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:20px; margin:18px 0;
+  }
+  #global-verdict{
+    border-radius:14px; padding:20px; margin:18px 0;
+    border:2px solid var(--border); background:var(--surface);
+    font-size:23px; font-weight:700; line-height:1.35;
+  }
+  #global-verdict.ok{border-color:var(--ok)}
+  #global-verdict.ko{border-color:var(--ko)}
+  #global-verdict .detail{display:block; font-size:18px; font-weight:400; color:var(--muted); margin-top:6px}
+  .req{display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:center;
+       padding:14px 0; border-bottom:1px solid var(--border)}
+  .req:last-child{border-bottom:none}
+  .req .name{font-weight:600}
+  .req .values{color:var(--muted); font-size:17px}
+  .badge{
+    font-weight:800; font-size:18px; letter-spacing:.04em;
+    padding:6px 16px; border-radius:999px; white-space:nowrap;
+    border:2px solid var(--border); color:var(--muted);
+  }
+  .badge.ok{color:#fff; background:var(--ok); border-color:var(--ok)}
+  .badge.ko{color:#fff; background:var(--ko); border-color:var(--ko)}
+  table{width:100%; border-collapse:collapse; font-size:17px}
+  th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--border);
+        vertical-align:top; overflow-wrap:anywhere}
+  th{color:var(--muted); font-weight:600}
+  td.val{font-variant-numeric:tabular-nums; font-weight:600; text-align:right; white-space:nowrap}
+  tr.req-row td{background:var(--surface2)}
+  ul.features{margin:0; padding-left:22px; font-size:17px}
+  ul.features li{margin:4px 0; overflow-wrap:anywhere}
+  .actions{display:flex; flex-wrap:wrap; gap:14px; margin:20px 0 6px}
+  button{
+    font:inherit; font-weight:700; font-size:19px;
+    min-height:58px; padding:14px 24px; border-radius:12px;
+    border:2px solid var(--accent); cursor:pointer; touch-action:manipulation;
+  }
+  button.primary{background:var(--accent); color:#fff}
+  button.secondary{background:transparent; color:var(--text); border-color:var(--border)}
+  button:active{opacity:.8}
+  #copy-status{font-size:17px; color:var(--muted); min-height:1.55em; margin-top:8px}
+  pre{
+    background:#0a0e13; border:1px solid var(--border); border-radius:12px;
+    padding:16px; font-size:15px; line-height:1.5; overflow:auto;
+    white-space:pre-wrap; overflow-wrap:anywhere; user-select:text;
+  }
+  .alert{border:2px solid var(--warn); border-radius:14px; padding:20px; margin:18px 0; background:var(--surface)}
+  .alert h2{color:var(--warn)}
+  .hidden{display:none}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sonde WebGPU — FableFlight</h1>
+  <p class="muted">Mesure ce que le GPU de cet appareil expose réellement au navigateur,
+  et vérifie les exigences du renderer FableFlight. Aucune donnée n'est envoyée nulle part :
+  tout se passe sur cette page.</p>
+
+  <div id="global-verdict">Mesure en cours…</div>
+
+  <section class="card" aria-labelledby="t-verdict">
+    <h2 id="t-verdict">Verdict par exigence</h2>
+    <div id="requirements"></div>
+    <p class="muted" style="margin-top:14px">Rappel : le socle garanti par la spécification WebGPU
+    est de 16 textures échantillonnées par étage. FableFlight en exige 27 : tout dépend donc
+    de ce que le pilote graphique de l'appareil déclare ici.</p>
+  </section>
+
+  <div id="no-webgpu" class="alert hidden">
+    <h2>WebGPU indisponible sur ce navigateur</h2>
+    <p id="no-webgpu-detail"></p>
+    <p>Pistes à vérifier (causes possibles, pas des certitudes) :</p>
+    <ul>
+      <li>Le navigateur ne prend pas en charge WebGPU, ou sa version est trop ancienne.
+          Essayer un Chrome / Edge récent.</li>
+      <li>La page n'est pas dans un contexte sécurisé : WebGPU exige en général
+          <code>https://</code> ou <code>localhost</code>. Si cette page a été ouverte
+          en fichier local (<code>file://</code>) et que WebGPU est absent, la servir
+          en HTTPS ou via un serveur local puis réessayer.</li>
+      <li>Le GPU ou son pilote est bloqué par le navigateur (liste de blocage),
+          ou l'accélération graphique est désactivée dans les réglages.</li>
+      <li>Un réglage expérimental (<code>chrome://flags</code>) peut être nécessaire
+          sur certaines versions — à ne changer qu'en connaissance de cause.</li>
+    </ul>
+  </div>
+
+  <section class="card" aria-labelledby="t-compute">
+    <h2 id="t-compute">Test réel : compute shader</h2>
+    <p id="compute-status">En attente de l'adaptateur…</p>
+    <p class="muted">Le test demande un <code>GPUDevice</code> (avec les limites FableFlight
+    si l'adaptateur les offre), lance un mini shader WGSL qui écrit
+    <code>7, 17, 27, 37</code> dans un storage buffer, puis relit le buffer côté CPU.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t-adapter">
+    <h2 id="t-adapter">Adaptateur GPU</h2>
+    <table><tbody id="adapter-table"></tbody></table>
+  </section>
+
+  <section class="card" aria-labelledby="t-limits">
+    <h2 id="t-limits">Limites déclarées par l'adaptateur</h2>
+    <table>
+      <thead><tr><th>Limite</th><th style="text-align:right">Valeur</th></tr></thead>
+      <tbody id="limits-table"></tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="t-features">
+    <h2 id="t-features">Fonctionnalités (features)</h2>
+    <div id="features-list"><p class="muted">En attente…</p></div>
+  </section>
+
+  <section class="card" aria-labelledby="t-device">
+    <h2 id="t-device">Appareil et navigateur</h2>
+    <table><tbody id="device-table"></tbody></table>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="primary" id="btn-copy">Copier le résultat</button>
+    <button type="button" class="secondary" id="btn-retest">Re-tester</button>
+  </div>
+  <p id="copy-status" role="status"></p>
+
+  <section class="card" aria-labelledby="t-summary">
+    <h2 id="t-summary">Résumé texte (ce que copie le bouton)</h2>
+    <pre id="summary">Mesure en cours…</pre>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* Exigences du renderer FableFlight (wgpu / WGSL). */
+var REQUIREMENTS = [
+  { key: "maxSampledTexturesPerShaderStage",  label: "Textures échantillonnées par étage", required: 27 },
+  { key: "maxStorageBuffersPerShaderStage",   label: "Storage buffers par étage",          required: 8 },
+  { key: "maxStorageTexturesPerShaderStage",  label: "Storage textures par étage",         required: 4 },
+  { key: "maxTextureDimension2D",             label: "Taille max. d'une texture 2D",       required: 8192 }
+];
+
+/* Propriétés connues de GPUSupportedLimits (spécification WebGPU).
+   On n'affiche que celles réellement présentes sur l'objet de l'adaptateur,
+   plus toute propriété supplémentaire en max…/min… découverte à l'exécution. */
+var KNOWN_LIMITS = [
+  "maxTextureDimension1D", "maxTextureDimension2D", "maxTextureDimension3D",
+  "maxTextureArrayLayers", "maxBindGroups", "maxBindGroupsPlusVertexBuffers",
+  "maxBindingsPerBindGroup", "maxDynamicUniformBuffersPerPipelineLayout",
+  "maxDynamicStorageBuffersPerPipelineLayout",
+  "maxSampledTexturesPerShaderStage", "maxSamplersPerShaderStage",
+  "maxStorageBuffersPerShaderStage", "maxStorageTexturesPerShaderStage",
+  "maxUniformBuffersPerShaderStage", "maxUniformBufferBindingSize",
+  "maxStorageBufferBindingSize", "minUniformBufferOffsetAlignment",
+  "minStorageBufferOffsetAlignment", "maxVertexBuffers", "maxBufferSize",
+  "maxVertexAttributes", "maxVertexBufferArrayStride",
+  "maxInterStageShaderVariables", "maxInterStageShaderComponents",
+  "maxColorAttachments", "maxColorAttachmentBytesPerSample",
+  "maxComputeWorkgroupStorageSize", "maxComputeInvocationsPerWorkgroup",
+  "maxComputeWorkgroupSizeX", "maxComputeWorkgroupSizeY",
+  "maxComputeWorkgroupSizeZ", "maxComputeWorkgroupsPerDimension",
+  "maxImmediateSize"
+];
+
+var summaryText = "Mesure en cours…";
+var running = false;
+
+function el(id) { return document.getElementById(id); }
+
+function fmt(value) {
+  if (value === undefined || value === null || value === "") return "(non fourni)";
+  return String(value);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function rowHtml(name, value) {
+  return "<tr><th>" + escapeHtml(name) + "</th><td>" + escapeHtml(fmt(value)) + "</td></tr>";
+}
+
+function deviceInfo() {
+  var nav = navigator;
+  var scr = window.screen || {};
+  return [
+    ["User-Agent", nav.userAgent],
+    ["devicePixelRatio", window.devicePixelRatio],
+    ["Écran (px CSS)", scr.width + " × " + scr.height],
+    ["Fenêtre (px CSS)", window.innerWidth + " × " + window.innerHeight],
+    ["hardwareConcurrency (cœurs logiques)", nav.hardwareConcurrency],
+    ["deviceMemory (Go, approx.)",
+      (typeof nav.deviceMemory === "number") ? nav.deviceMemory : "(non fourni par ce navigateur)"],
+    ["Contexte sécurisé (isSecureContext)", window.isSecureContext ? "oui" : "non"],
+    ["crossOriginIsolated", window.crossOriginIsolated ? "oui" : "non"],
+    ["SharedArrayBuffer disponible",
+      (typeof SharedArrayBuffer !== "undefined") ? "oui" : "non"]
+  ];
+}
+
+function renderDevice() {
+  el("device-table").innerHTML = deviceInfo().map(function (pair) {
+    return rowHtml(pair[0], pair[1]);
+  }).join("");
+}
+
+function renderRequirements(limits) {
+  var allOk = true;
+  var html = "";
+  var lines = [];
+  REQUIREMENTS.forEach(function (req) {
+    var value = limits ? limits[req.key] : undefined;
+    var ok = (typeof value === "number") && value >= req.required;
+    if (!ok) allOk = false;
+    html += '<div class="req"><div>'
+      + '<div class="name">' + escapeHtml(req.label) + "</div>"
+      + '<div class="values"><code>' + escapeHtml(req.key) + "</code> : requis ≥ "
+      + req.required + " — mesuré : " + escapeHtml(fmt(value)) + "</div></div>"
+      + '<span class="badge ' + (ok ? "ok" : "ko") + '">' + (ok ? "OK" : "NON") + "</span>"
+      + "</div>";
+    lines.push((ok ? "OK  " : "NON ") + req.key + " : requis >= " + req.required
+      + ", mesure " + fmt(value));
+  });
+  el("requirements").innerHTML = html;
+  return { allOk: allOk, lines: lines };
+}
+
+function collectLimits(limits) {
+  var names = [];
+  var seen = {};
+  KNOWN_LIMITS.forEach(function (name) {
+    if (limits && name in limits && !seen[name]) { seen[name] = true; names.push(name); }
+  });
+  /* Découverte : toute autre propriété en max…/min… exposée par ce navigateur. */
+  try {
+    var proto = limits ? Object.getPrototypeOf(limits) : null;
+    var candidates = [];
+    if (limits) candidates = candidates.concat(Object.getOwnPropertyNames(limits));
+    if (proto) candidates = candidates.concat(Object.getOwnPropertyNames(proto));
+    candidates.forEach(function (name) {
+      if (/^(max|min)[A-Z]/.test(name) && !seen[name]) {
+        seen[name] = true; names.push(name);
+      }
+    });
+  } catch (e) { /* énumération best-effort */ }
+  return names.map(function (name) { return [name, limits[name]]; });
+}
+
+function renderLimits(pairs) {
+  var reqKeys = {};
+  REQUIREMENTS.forEach(function (r) { reqKeys[r.key] = true; });
+  if (!pairs.length) {
+    el("limits-table").innerHTML = '<tr><td colspan="2" class="muted">Aucune limite lisible.</td></tr>';
+    return;
+  }
+  el("limits-table").innerHTML = pairs.map(function (pair) {
+    var cls = reqKeys[pair[0]] ? ' class="req-row"' : "";
+    return "<tr" + cls + "><td><code>" + escapeHtml(pair[0]) + '</code></td>'
+      + '<td class="val">' + escapeHtml(fmt(pair[1])) + "</td></tr>";
+  }).join("");
+}
+
+function renderFeatures(features) {
+  if (!features.length) {
+    el("features-list").innerHTML = '<p class="muted">Aucune feature déclarée.</p>';
+    return;
+  }
+  el("features-list").innerHTML = '<ul class="features">'
+    + features.map(function (f) { return "<li><code>" + escapeHtml(f) + "</code></li>"; }).join("")
+    + "</ul>";
+}
+
+function setGlobalVerdict(kind, title, detail) {
+  var box = el("global-verdict");
+  box.className = kind; /* "ok", "ko" ou "" */
+  box.innerHTML = escapeHtml(title)
+    + (detail ? '<span class="detail">' + escapeHtml(detail) + "</span>" : "");
+}
+
+function setSummary(lines) {
+  summaryText = lines.join("\n");
+  el("summary").textContent = summaryText;
+}
+
+/* Test réel : device (avec limites requises si offertes) + compute + readback. */
+async function runComputeTest(adapter, limits, meetsAll) {
+  var status = el("compute-status");
+  var lines = [];
+  var device = null;
+  try {
+    var descriptor = {};
+    if (meetsAll) {
+      descriptor.requiredLimits = {};
+      REQUIREMENTS.forEach(function (req) {
+        descriptor.requiredLimits[req.key] = req.required;
+      });
+      lines.push("requestDevice avec requiredLimits FableFlight ("
+        + REQUIREMENTS.map(function (r) { return r.key + "=" + r.required; }).join(", ")
+        + ") : demande envoyée.");
+    } else {
+      lines.push("Limites FableFlight non toutes offertes : requestDevice sans "
+        + "requiredLimits, juste pour tester le compute de base.");
+    }
+    status.textContent = "Demande du GPUDevice…";
+    device = await adapter.requestDevice(descriptor);
+    lines.push("GPUDevice obtenu : oui.");
+    if (device.lost) {
+      device.lost.then(function (info) {
+        var msg = "GPUDevice perdu : " + (info && info.reason ? info.reason : "raison inconnue")
+          + (info && info.message ? " — " + info.message : "");
+        status.textContent += " " + msg;
+      });
+    }
+    if (device.addEventListener) {
+      device.addEventListener("uncapturederror", function (event) {
+        var err = event && event.error;
+        status.textContent += " Erreur WebGPU non capturée : "
+          + (err && err.message ? err.message : String(err));
+      });
+    }
+
+    var shader = device.createShaderModule({
+      code: [
+        "@group(0) @binding(0) var<storage, read_write> data: array<u32>;",
+        "@compute @workgroup_size(4)",
+        "fn main(@builtin(global_invocation_id) gid: vec3<u32>) {",
+        "  data[gid.x] = gid.x * 10u + 7u;",
+        "}"
+      ].join("\n")
+    });
+
+    var storageBuffer = device.createBuffer({
+      size: 16,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC
+    });
+    var stagingBuffer = device.createBuffer({
+      size: 16,
+      usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST
+    });
+
+    var pipeline = device.createComputePipeline({
+      layout: "auto",
+      compute: { module: shader, entryPoint: "main" }
+    });
+    var bindGroup = device.createBindGroup({
+      layout: pipeline.getBindGroupLayout(0),
+      entries: [{ binding: 0, resource: { buffer: storageBuffer } }]
+    });
+
+    var encoder = device.createCommandEncoder();
+    var pass = encoder.beginComputePass();
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, bindGroup);
+    pass.dispatchWorkgroups(1);
+    pass.end();
+    encoder.copyBufferToBuffer(storageBuffer, 0, stagingBuffer, 0, 16);
+    device.queue.submit([encoder.finish()]);
+
+    await stagingBuffer.mapAsync(GPUMapMode.READ);
+    var result = Array.prototype.slice.call(
+      new Uint32Array(stagingBuffer.getMappedRange()));
+    stagingBuffer.unmap();
+
+    var expected = [7, 17, 27, 37];
+    var correct = result.length === expected.length
+      && result.every(function (v, i) { return v === expected[i]; });
+    lines.push("Compute WGSL exécuté, readback : [" + result.join(", ")
+      + "] (attendu [7, 17, 27, 37]) : " + (correct ? "CORRECT" : "INCORRECT") + ".");
+    status.textContent = correct
+      ? "Réussi : le shader a écrit et la relecture donne 7, 17, 27, 37, comme attendu."
+      : "Le shader s'est exécuté mais la relecture donne " + result.join(", ")
+        + " au lieu de 7, 17, 27, 37.";
+    return { ok: correct, lines: lines };
+  } catch (err) {
+    var message = (err && err.message) ? err.message : String(err);
+    lines.push("Test compute ÉCHOUÉ : " + message);
+    status.textContent = "Échec du test compute : " + message;
+    return { ok: false, lines: lines };
+  } finally {
+    if (device && device.destroy) {
+      try { device.destroy(); } catch (e) { /* déjà perdu/détruit */ }
+    }
+  }
+}
+
+async function runProbe() {
+  if (running) return;
+  running = true;
+  el("copy-status").textContent = "";
+  el("no-webgpu").classList.add("hidden");
+  setGlobalVerdict("", "Mesure en cours…", "");
+  el("compute-status").textContent = "En attente de l'adaptateur…";
+  renderDevice();
+
+  var lines = [];
+  lines.push("=== Sonde WebGPU — FableFlight ===");
+  lines.push("Date : " + new Date().toISOString());
+  lines.push("");
+  lines.push("-- Appareil et navigateur --");
+  deviceInfo().forEach(function (pair) { lines.push(pair[0] + " : " + fmt(pair[1])); });
+  lines.push("");
+
+  try {
+    if (!("gpu" in navigator) || !navigator.gpu) {
+      var verdict0 = renderRequirements(null);
+      renderLimits([]);
+      renderFeatures([]);
+      el("adapter-table").innerHTML = rowHtml("navigator.gpu", "absent");
+      el("compute-status").textContent = "Impossible : WebGPU absent.";
+      el("no-webgpu-detail").textContent =
+        "navigator.gpu est absent : ce navigateur n'expose pas WebGPU à cette page.";
+      el("no-webgpu").classList.remove("hidden");
+      setGlobalVerdict("ko", "NON — WebGPU absent",
+        "FableFlight ne peut pas démarrer dans ce navigateur en l'état.");
+      lines.push("-- Verdict FableFlight --");
+      lines.push("navigator.gpu : absent");
+      verdict0.lines.forEach(function (l) { lines.push(l); });
+      lines.push("VERDICT GLOBAL : NON (WebGPU absent)");
+      setSummary(lines);
+      return;
+    }
+
+    lines.push("navigator.gpu : présent");
+
+    var adapter = null;
+    var adapterHow = "";
+    try {
+      adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
+      if (adapter) adapterHow = "requestAdapter({ powerPreference: 'high-performance' })";
+    } catch (err) {
+      lines.push("requestAdapter high-performance a levé une erreur : "
+        + ((err && err.message) ? err.message : String(err)));
+    }
+    if (!adapter) {
+      adapter = await navigator.gpu.requestAdapter();
+      if (adapter) adapterHow = "requestAdapter() sans préférence (repli)";
+    }
+
+    if (!adapter) {
+      var verdict1 = renderRequirements(null);
+      renderLimits([]);
+      renderFeatures([]);
+      el("adapter-table").innerHTML = rowHtml("Adaptateur", "aucun (requestAdapter a renvoyé null)");
+      el("compute-status").textContent = "Impossible : aucun adaptateur GPU.";
+      el("no-webgpu-detail").textContent =
+        "navigator.gpu existe, mais requestAdapter() a renvoyé null : "
+        + "aucun adaptateur GPU utilisable n'a été fourni par le navigateur.";
+      el("no-webgpu").classList.remove("hidden");
+      setGlobalVerdict("ko", "NON — aucun adaptateur GPU",
+        "WebGPU est présent mais aucun GPU utilisable n'est exposé.");
+      lines.push("Adaptateur : aucun (requestAdapter a renvoyé null)");
+      lines.push("");
+      lines.push("-- Verdict FableFlight --");
+      verdict1.lines.forEach(function (l) { lines.push(l); });
+      lines.push("VERDICT GLOBAL : NON (aucun adaptateur)");
+      setSummary(lines);
+      return;
+    }
+
+    lines.push("Adaptateur obtenu via : " + adapterHow);
+
+    /* Informations adaptateur : adapter.info (récent) ou requestAdapterInfo() (ancien). */
+    var info = null;
+    try {
+      if (adapter.info) info = adapter.info;
+      else if (typeof adapter.requestAdapterInfo === "function") {
+        info = await adapter.requestAdapterInfo();
+      }
+    } catch (err) {
+      lines.push("Lecture des infos adaptateur impossible : "
+        + ((err && err.message) ? err.message : String(err)));
+    }
+    var isFallback = null;
+    if (typeof adapter.isFallbackAdapter === "boolean") isFallback = adapter.isFallbackAdapter;
+    else if (info && typeof info.isFallbackAdapter === "boolean") isFallback = info.isFallbackAdapter;
+
+    var adapterRows = [
+      ["Obtenu via", adapterHow],
+      ["vendor", info ? info.vendor : undefined],
+      ["architecture", info ? info.architecture : undefined],
+      ["device", info ? info.device : undefined],
+      ["description", info ? info.description : undefined],
+      ["isFallbackAdapter (rendu logiciel ?)",
+        isFallback === null ? "(non fourni)" : (isFallback ? "oui" : "non")]
+    ];
+    el("adapter-table").innerHTML = adapterRows.map(function (pair) {
+      return rowHtml(pair[0], pair[1]);
+    }).join("");
+    lines.push("");
+    lines.push("-- Adaptateur GPU --");
+    adapterRows.forEach(function (pair) { lines.push(pair[0] + " : " + fmt(pair[1])); });
+
+    var limits = adapter.limits || {};
+    var verdict = renderRequirements(limits);
+    var limitPairs = collectLimits(limits);
+    renderLimits(limitPairs);
+    lines.push("");
+    lines.push("-- Limites de l'adaptateur --");
+    limitPairs.forEach(function (pair) { lines.push(pair[0] + " : " + fmt(pair[1])); });
+
+    var features = [];
+    try {
+      if (adapter.features) {
+        adapter.features.forEach(function (f) { features.push(String(f)); });
+      }
+    } catch (err) {
+      lines.push("Lecture des features impossible : "
+        + ((err && err.message) ? err.message : String(err)));
+    }
+    features.sort();
+    renderFeatures(features);
+    lines.push("");
+    lines.push("-- Features (" + features.length + ") --");
+    lines.push(features.length ? features.join(", ") : "(aucune)");
+
+    lines.push("");
+    lines.push("-- Verdict FableFlight --");
+    verdict.lines.forEach(function (l) { lines.push(l); });
+
+    var compute = await runComputeTest(adapter, limits, verdict.allOk);
+    lines.push("");
+    lines.push("-- Test réel compute --");
+    compute.lines.forEach(function (l) { lines.push(l); });
+
+    var globalOk = verdict.allOk && compute.ok;
+    if (globalOk) {
+      setGlobalVerdict("ok", "OK — cet appareil peut faire tourner le renderer FableFlight",
+        "Toutes les limites requises sont offertes et le test compute réel a réussi.");
+    } else if (!verdict.allOk) {
+      setGlobalVerdict("ko", "NON — limites insuffisantes pour FableFlight",
+        "Au moins une exigence ci-dessous n'est pas atteinte sur cet appareil/navigateur.");
+    } else {
+      setGlobalVerdict("ko", "NON — limites OK mais test compute en échec",
+        "Les limites requises sont offertes, mais la création du device ou le shader a échoué.");
+    }
+    lines.push("");
+    lines.push("VERDICT GLOBAL : " + (globalOk ? "OK" : "NON")
+      + " (limites : " + (verdict.allOk ? "OK" : "NON")
+      + ", compute réel : " + (compute.ok ? "OK" : "NON") + ")");
+    setSummary(lines);
+  } catch (err) {
+    var message = (err && err.message) ? err.message : String(err);
+    setGlobalVerdict("ko", "NON — erreur pendant la mesure", message);
+    el("compute-status").textContent = "Mesure interrompue : " + message;
+    lines.push("");
+    lines.push("ERREUR pendant la mesure : " + message);
+    lines.push("VERDICT GLOBAL : NON (erreur)");
+    setSummary(lines);
+  } finally {
+    running = false;
+  }
+}
+
+async function copySummary() {
+  var status = el("copy-status");
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(summaryText);
+      status.textContent = "Résultat copié. Tu peux le coller où tu veux.";
+      return;
+    }
+    throw new Error("Clipboard API indisponible");
+  } catch (err) {
+    /* Repli : sélection du résumé affiché, puis copie classique. */
+    try {
+      var pre = el("summary");
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      var copied = document.execCommand && document.execCommand("copy");
+      status.textContent = copied
+        ? "Résultat copié (méthode de repli)."
+        : "Copie automatique impossible : le résumé ci-dessous est sélectionné, "
+          + "fais un appui long puis « Copier ».";
+    } catch (err2) {
+      status.textContent = "Copie impossible : sélectionne le résumé ci-dessous "
+        + "à la main (appui long) puis « Copier ».";
+    }
+  }
+}
+
+el("btn-copy").addEventListener("click", copySummary);
+el("btn-retest").addEventListener("click", runProbe);
+runProbe();
+</script>
+</body>
+</html>

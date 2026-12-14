@@ -1,0 +1,1747 @@
+{
+ "version": 1,
+ "partial": false,
+ "only": null,
+ "hash_names": false,
+ "totals": {
+  "aircraft": {
+   "files": 24,
+   "bytes": 32174458
+  },
+  "menu/stills": {
+   "files": 51,
+   "bytes": 5437831
+  },
+  "world": {
+   "files": 3,
+   "bytes": 1673151
+  },
+  "deferred": {
+   "files": 13,
+   "bytes": 44923354
+  },
+  "audio/fighter": {
+   "files": 6,
+   "bytes": 10937064
+  },
+  "menu/music": {
+   "files": 7,
+   "bytes": 3246250
+  },
+  "boot": {
+   "files": 7,
+   "bytes": 757551
+  },
+  "scenery": {
+   "files": 1,
+   "bytes": 4648275
+  }
+ },
+ "assets": [
+  {
+   "id": "aircraft/a320/a320.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/a320/a320.bin.gz",
+   "bytes": 6311543,
+   "sha256": "0cbad6e84710f55da36bdc999d22dbac11a598cf42b553a055408bf80f7d1979",
+   "src": "assets/a320.bin.gz",
+   "sites": [
+    "src/aircraft/a320/mod.rs:533"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350.bin.gz",
+   "bytes": 3582268,
+   "sha256": "85e6e602bdf6a6afb0ccf7ee57c54fa8f7204b501a51e94a003a420202fc9b99",
+   "src": "assets/a350.bin.gz",
+   "sites": [
+    "src/aircraft/a350/mod.rs:664",
+    "src/aircraft/a350/mod.rs:1101"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_borealis.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_borealis.jpg",
+   "bytes": 1409191,
+   "sha256": "8d5144d7466271177f26a9dc6aa28f319658966f708bd55cf2e4116f5e515b82",
+   "src": "assets/a350_borealis.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:752"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_caldera.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_caldera.jpg",
+   "bytes": 1410634,
+   "sha256": "3996379e088b38792f148b09b0372ca703cfcb952ebf66bffa0a120795fa1131",
+   "src": "assets/a350_caldera.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:753"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_glacier.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_glacier.jpg",
+   "bytes": 1369435,
+   "sha256": "d5d223102f23af03148b4330aa717206c2e1753b020e649ba19ad36c503ce40a",
+   "src": "assets/a350_glacier.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:756"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_paint.jpg",
+   "bytes": 1721293,
+   "sha256": "1a30a0538a4dbec2161d2b933bf41a5c4bc06d37083d63248b2a20912e32c089",
+   "src": "assets/a350_paint.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:758"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_pelagic.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_pelagic.jpg",
+   "bytes": 1426462,
+   "sha256": "5ecb4c95af90e19d95a0ca61b4ffa0a4e40eacc3bfbce7caa13da3341bd8ec96",
+   "src": "assets/a350_pelagic.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:754"
+   ]
+  },
+  {
+   "id": "aircraft/a350/a350_sunbird.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/a350/a350_sunbird.jpg",
+   "bytes": 1455876,
+   "sha256": "7c410ff7cced6d09b1f51c762890d5df749e062794e61d7da5331a316a624da6",
+   "src": "assets/a350_sunbird.jpg",
+   "sites": [
+    "src/aircraft/a350/mod.rs:755"
+   ]
+  },
+  {
+   "id": "menu/stills/747.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/747.png",
+   "bytes": 119371,
+   "sha256": "c7bc1c7abc32f2e5a5e16a79fd44c9e226d0078f48fef46cfcf13d227d9435f7",
+   "src": "assets/aircraft/747.png",
+   "sites": [
+    "src/aircraft/b747/mod.rs:1768"
+   ]
+  },
+  {
+   "id": "menu/stills/a320.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/a320.png",
+   "bytes": 84496,
+   "sha256": "ea8c97111b455f6c0f9819b6fecc7ef68cea239dedf1903c44106c14606f23c4",
+   "src": "assets/aircraft/a320.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:763"
+   ]
+  },
+  {
+   "id": "menu/stills/a350.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/a350.png",
+   "bytes": 83722,
+   "sha256": "4b161fd0e974557f3c476b95987766fa8b2623de990c72b2bdad0fbe1b1fdc4f",
+   "src": "assets/aircraft/a350.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:850"
+   ]
+  },
+  {
+   "id": "menu/stills/b2.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/b2.png",
+   "bytes": 74656,
+   "sha256": "544cd5266810c61ba95ee700b0af13ce594b51ad829699600f445583c2c06e62",
+   "src": "assets/aircraft/b2.png",
+   "sites": [
+    "src/aircraft/b2/mod.rs:542"
+   ]
+  },
+  {
+   "id": "menu/stills/bonanza.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/bonanza.png",
+   "bytes": 127187,
+   "sha256": "bb7fe01d67ca7c0a89ee7bb3e17a1d0904ac65e61483247c8a7f8eacf54b5eae",
+   "src": "assets/aircraft/bonanza.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:291"
+   ]
+  },
+  {
+   "id": "menu/stills/c130.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/c130.png",
+   "bytes": 107658,
+   "sha256": "627a25239b1abcd805cf55f2f6f54c67b8c575960e306632868ea535b5dd3c0b",
+   "src": "assets/aircraft/c130.png",
+   "sites": [
+    "src/aircraft/c130/flight.rs:267"
+   ]
+  },
+  {
+   "id": "menu/stills/c172.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/c172.png",
+   "bytes": 118202,
+   "sha256": "ddd5cef2e0d63943c905175e9d389dc1b76e15d95dc096859edbfed2c149c071",
+   "src": "assets/aircraft/c172.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:114"
+   ]
+  },
+  {
+   "id": "menu/stills/concorde.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/concorde.png",
+   "bytes": 75937,
+   "sha256": "a260c3f02793b1fd85c7f4b6f6071b99e93fb5a69cf368b8a5420b6c9ec7ee14",
+   "src": "assets/aircraft/concorde.png",
+   "sites": [
+    "src/aircraft/concorde/mod.rs:367"
+   ]
+  },
+  {
+   "id": "menu/stills/dr400.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/dr400.png",
+   "bytes": 219808,
+   "sha256": "a4c6bd434f5e1a85102db3a8f79558a0cf9e96eb34da3e9567a6231e3fb3ca13",
+   "src": "assets/aircraft/dr400.png",
+   "sites": [
+    "src/aircraft/dr400/mod.rs:157"
+   ]
+  },
+  {
+   "id": "menu/stills/f22.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/f22.png",
+   "bytes": 134817,
+   "sha256": "1755cc9dc5ca63e4d020b7560f04ac4181c9831bcc79562acfb14ae00dcd9287",
+   "src": "assets/aircraft/f22.png",
+   "sites": [
+    "src/aircraft/f22/mod.rs:301"
+   ]
+  },
+  {
+   "id": "menu/stills/f4.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/f4.png",
+   "bytes": 145332,
+   "sha256": "b81b2a093ed113ec91d3ad55605037a5ad785f0d3fe0a23e9521cf6cdc5cb6d5",
+   "src": "assets/aircraft/f4.png",
+   "sites": [
+    "src/aircraft/f4/mod.rs:316"
+   ]
+  },
+  {
+   "id": "menu/stills/fa18.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/fa18.png",
+   "bytes": 120889,
+   "sha256": "c1fe1114e9d89bc1efe6706eb92013248eed99a925212cfe1d8420eeba3888a3",
+   "src": "assets/aircraft/fa18.png",
+   "sites": [
+    "src/aircraft/fa18/mod.rs:375"
+   ]
+  },
+  {
+   "id": "menu/stills/g650.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/g650.png",
+   "bytes": 79846,
+   "sha256": "1ba45337d533154f27ec7c56007e44cbbf81066abc391d53f861fff387bec942",
+   "src": "assets/aircraft/g650.png",
+   "sites": [
+    "src/aircraft/g650/mod.rs:666"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_house.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_house.png",
+   "bytes": 83841,
+   "sha256": "588456e4883e32d5a4628dbe75b338b2f93f60905a789bb8620454cea04523be",
+   "src": "assets/aircraft/liveries/a320_house.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:695"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_kestralis.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_kestralis.png",
+   "bytes": 93169,
+   "sha256": "a6038d72a0eb5a268fc123c0afb613e8c1b9043cb4adbcdf32cbcf07ca5adf8d",
+   "src": "assets/aircraft/liveries/a320_kestralis.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:697"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_nerevia.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_nerevia.png",
+   "bytes": 97737,
+   "sha256": "7ff3615b16fb75eb49cc3f27d0c81c20b9bf689adc16fdd8fb2b63e2be3d66f4",
+   "src": "assets/aircraft/liveries/a320_nerevia.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:700"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_orivante.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_orivante.png",
+   "bytes": 87919,
+   "sha256": "c87de8290068ca3e5e657445409515cf9edbdb740cbd9396ac3a19c278ecc060",
+   "src": "assets/aircraft/liveries/a320_orivante.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:696"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_pikolo.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_pikolo.png",
+   "bytes": 90815,
+   "sha256": "98b9710e28b6694aa494ca8efd8be4b2a05ee993a3f10d9e028dfbb711ce5a3a",
+   "src": "assets/aircraft/liveries/a320_pikolo.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:698"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a320_tamarisso.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a320_tamarisso.png",
+   "bytes": 88711,
+   "sha256": "29c349d6646d908ed16becdf7eae4136e18bc56db6a6cc922fd4c2ff09b5ff27",
+   "src": "assets/aircraft/liveries/a320_tamarisso.png",
+   "sites": [
+    "src/aircraft/a320/mod.rs:699"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_borealis.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_borealis.png",
+   "bytes": 80077,
+   "sha256": "68225891fd3d589d393967523228b90b5756f16c1e37695832216576d682d2e4",
+   "src": "assets/aircraft/liveries/a350_borealis.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:752"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_caldera.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_caldera.png",
+   "bytes": 79239,
+   "sha256": "46d8e1b08a6ee65c418096edbf345dafaff96a98f253e1d208d86f2eaf5f06c5",
+   "src": "assets/aircraft/liveries/a350_caldera.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:753"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_glacier.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_glacier.png",
+   "bytes": 79323,
+   "sha256": "830ce25768743df84dd4d6a6674daa804c3ebebeb11619fbb1dd148960a10897",
+   "src": "assets/aircraft/liveries/a350_glacier.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:756"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_orivante.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_orivante.png",
+   "bytes": 73264,
+   "sha256": "4000c587e109d64420077d433775f58a92168647a73cddd3547c0093ead24686",
+   "src": "assets/aircraft/liveries/a350_orivante.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:751"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_pelagic.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_pelagic.png",
+   "bytes": 79946,
+   "sha256": "b7d700ff1dabaedfd5dd544e8ed23a158c36f3db8aba8008227d0fd9852dbcb8",
+   "src": "assets/aircraft/liveries/a350_pelagic.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:754"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/a350_sunbird.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/a350_sunbird.png",
+   "bytes": 79702,
+   "sha256": "dc63b6a6d262f0c71aa9f03690659f6e12715ab0c030f65201e54ba8b2c3735c",
+   "src": "assets/aircraft/liveries/a350_sunbird.png",
+   "sites": [
+    "src/aircraft/a350/mod.rs:755"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/b747_classic.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/b747_classic.png",
+   "bytes": 78221,
+   "sha256": "62962dbb95a4a09b76db2cef9dd7995ab6468c1a28d13bd02ded3046b165b284",
+   "src": "assets/aircraft/liveries/b747_classic.png",
+   "sites": [
+    "src/aircraft/b747/mod.rs:1753"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/b747_kestralis.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/b747_kestralis.png",
+   "bytes": 83575,
+   "sha256": "6a90600e0f81555a9608129748c4b358e65289214bccf396c9d8055847673fe9",
+   "src": "assets/aircraft/liveries/b747_kestralis.png",
+   "sites": [
+    "src/aircraft/b747/mod.rs:1755"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/b747_orivante.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/b747_orivante.png",
+   "bytes": 78788,
+   "sha256": "9881bf3d716f88fc4a7acf9711cbda43718fcef26d419a5b251c3af033f2f6d8",
+   "src": "assets/aircraft/liveries/b747_orivante.png",
+   "sites": [
+    "src/aircraft/b747/mod.rs:1754"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/bonanza_blue.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/bonanza_blue.png",
+   "bytes": 138220,
+   "sha256": "be00277648458e6fbae9e0ce25c195366267775371815a1fd6eee6b43d9dfecd",
+   "src": "assets/aircraft/liveries/bonanza_blue.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:179"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/bonanza_green.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/bonanza_green.png",
+   "bytes": 138422,
+   "sha256": "a0c6500fa31672aa3eb57a06667b898c7e09e705f55b565ec11bcc179368f1d3",
+   "src": "assets/aircraft/liveries/bonanza_green.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:181"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/bonanza_maroon.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/bonanza_maroon.png",
+   "bytes": 137973,
+   "sha256": "93dd865631159517b421f72027e933037f0a51358a1782f4c4293eb8cd63adde",
+   "src": "assets/aircraft/liveries/bonanza_maroon.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:180"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/bonanza_tan.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/bonanza_tan.png",
+   "bytes": 138087,
+   "sha256": "bc46c11a935cfce6029e25d3a821f17ff35e70b1a8cc6e5ae951538f490130f6",
+   "src": "assets/aircraft/liveries/bonanza_tan.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:178"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/bonanza_white.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/bonanza_white.png",
+   "bytes": 128035,
+   "sha256": "dd7db999f200a4e8f04e7f9b60422373c33f40e2f49c885cd3f9a52d03a4886d",
+   "src": "assets/aircraft/liveries/bonanza_white.png",
+   "sites": [
+    "src/aircraft/bonanza/mod.rs:182"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c130_amc.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c130_amc.png",
+   "bytes": 115711,
+   "sha256": "6a4c0b66559a46874a86a56898442104b6dbb707c10359d741c7c56336e994dc",
+   "src": "assets/aircraft/liveries/c130_amc.png",
+   "sites": [
+    "src/aircraft/c130/paint.rs:58"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c130_cargo.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c130_cargo.png",
+   "bytes": 121091,
+   "sha256": "10eda997e1326f8131810a138ef63437678420019b943bc7a1509a0b29961bb7",
+   "src": "assets/aircraft/liveries/c130_cargo.png",
+   "sites": [
+    "src/aircraft/c130/paint.rs:62"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c130_euro1.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c130_euro1.png",
+   "bytes": 120018,
+   "sha256": "00d2d5c66ff09212c46dfb3a43d3b22a206e4bbcd94301c71c3e9446627313cf",
+   "src": "assets/aircraft/liveries/c130_euro1.png",
+   "sites": [
+    "src/aircraft/c130/paint.rs:60"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c130_rescue.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c130_rescue.png",
+   "bytes": 119420,
+   "sha256": "b2a8efc0723bf8fa48a2d6fc8d934a10f45f43d67554dbebf056247213a32dcb",
+   "src": "assets/aircraft/liveries/c130_rescue.png",
+   "sites": [
+    "src/aircraft/c130/paint.rs:64"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c172_burgundy.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c172_burgundy.png",
+   "bytes": 109870,
+   "sha256": "784bd393221dc371fcb6a24f7f8a59c186d4877df77467cd732c6326396ff4a6",
+   "src": "assets/aircraft/liveries/c172_burgundy.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:29"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c172_green.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c172_green.png",
+   "bytes": 109974,
+   "sha256": "689188bff85ae08872056151141172e80766eac7887853c0a6c5095d2f02dc68",
+   "src": "assets/aircraft/liveries/c172_green.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:28"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c172_navy.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c172_navy.png",
+   "bytes": 110713,
+   "sha256": "84bc0f227aee8108454e38da06754db4dfaebd26bdbb54aafbd4106c41b07ddf",
+   "src": "assets/aircraft/liveries/c172_navy.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:26"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c172_none.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c172_none.png",
+   "bytes": 135813,
+   "sha256": "5e18d1f036489a3d2e31ef8fe11ea40246f755279fd5cd4915fbab03af6a702b",
+   "src": "assets/aircraft/liveries/c172_none.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:25"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/c172_royal.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/c172_royal.png",
+   "bytes": 109218,
+   "sha256": "59964b094ef6650f5224e6fcf89c0010bd7f6b4562d0a845bb055df56bf11921",
+   "src": "assets/aircraft/liveries/c172_royal.png",
+   "sites": [
+    "src/aircraft/c172/mod.rs:27"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/dr400_aeroclub.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/dr400_aeroclub.png",
+   "bytes": 133146,
+   "sha256": "ca77f84440cc0d38b86ccd8fd9ef4d3e6e3968621601483da5cf975caeb1f91b",
+   "src": "assets/aircraft/liveries/dr400_aeroclub.png",
+   "sites": [
+    "src/aircraft/dr400/mod.rs:77"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/dr400_classic.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/dr400_classic.png",
+   "bytes": 132955,
+   "sha256": "989abe756445b91090f241c9dd65dfcee347038708d6b3c97a3e404e4ec10a3f",
+   "src": "assets/aircraft/liveries/dr400_classic.png",
+   "sites": [
+    "src/aircraft/dr400/mod.rs:75"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/dr400_green.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/dr400_green.png",
+   "bytes": 134363,
+   "sha256": "105272c0735d0cd26087792eed3528efcdb1b5ca4451f92562e22136f7242772",
+   "src": "assets/aircraft/liveries/dr400_green.png",
+   "sites": [
+    "src/aircraft/dr400/mod.rs:78"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/dr400_sunburst.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/dr400_sunburst.png",
+   "bytes": 134388,
+   "sha256": "29233324482499ec4f24cfc7e4f9eefab017d79d91055513371578642cdfd140",
+   "src": "assets/aircraft/liveries/dr400_sunburst.png",
+   "sites": [
+    "src/aircraft/dr400/mod.rs:76"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/g650_kestralis.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/g650_kestralis.png",
+   "bytes": 77450,
+   "sha256": "461eaffa41db7c9cae743d1bef3e4519c5e820e5d77beac59c2e98c6bf123a23",
+   "src": "assets/aircraft/liveries/g650_kestralis.png",
+   "sites": [
+    "src/aircraft/g650/mod.rs:652"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/g650_orivante.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/g650_orivante.png",
+   "bytes": 73503,
+   "sha256": "25c6c60a73ebaba6d54f3391566ef69ec22d87910246d71cc4318c1611f0cd30",
+   "src": "assets/aircraft/liveries/g650_orivante.png",
+   "sites": [
+    "src/aircraft/g650/mod.rs:651"
+   ]
+  },
+  {
+   "id": "menu/stills/liveries/g650_private.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/liveries/g650_private.png",
+   "bytes": 72654,
+   "sha256": "b94f286083f957dade7adf1c61bfc8e206e4d93625436a48fdbe9a47e610247e",
+   "src": "assets/aircraft/liveries/g650_private.png",
+   "sites": [
+    "src/aircraft/g650/mod.rs:650"
+   ]
+  },
+  {
+   "id": "menu/stills/sr71.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/sr71.png",
+   "bytes": 95477,
+   "sha256": "e434646596fc37c80950118d644a2cf7d8e6a904f90b179a6a87bacb2afac4eb",
+   "src": "assets/aircraft/sr71.png",
+   "sites": [
+    "src/aircraft/sr71/mod.rs:340"
+   ]
+  },
+  {
+   "id": "menu/stills/starship.png",
+   "group": "menu/stills",
+   "path": "assets/menu/stills/starship.png",
+   "bytes": 105082,
+   "sha256": "51d6a8501713bea12c58ec62059c8620c68d76713969bb5f3a3070050e68f083",
+   "src": "assets/aircraft/starship.png",
+   "sites": [
+    "src/aircraft/starship/mod.rs:166"
+   ]
+  },
+  {
+   "id": "world/airports.tsv.gz",
+   "group": "world",
+   "path": "assets/world/airports.tsv.gz",
+   "bytes": 1309289,
+   "sha256": "603ca63ee983a740ae2c5f0b18a4d6832b15fe7b5f7154385ec618cc20fbd2c3",
+   "src": "assets/airports.tsv.gz",
+   "sites": [
+    "src/airports.rs:108"
+   ]
+  },
+  {
+   "id": "deferred/atc_lexicon.tsv.gz",
+   "group": "deferred",
+   "path": "assets/deferred/atc_lexicon.tsv.gz",
+   "bytes": 79618,
+   "sha256": "074a8b48f0af2194562041c1144cce320f113521c6b463eaf56e7554b761ac2d",
+   "src": "assets/atc_lexicon.tsv.gz",
+   "sites": [
+    "src/atc/lexicon.rs:28"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_afterburner_ignite.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_afterburner_ignite.wav",
+   "bytes": 352844,
+   "sha256": "067544947177252f99040bb84f660534506430fe8cc31f149cc55b6de057d26c",
+   "src": "assets/audio/fa18_afterburner_ignite.wav",
+   "sites": [
+    "src/audio.rs:859"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_afterburner_loop.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_afterburner_loop.wav",
+   "bytes": 2116844,
+   "sha256": "8164b4edb9d62c9869e169a4f2ad8c1530ad4c2da9695d46305a0c4446b82473",
+   "src": "assets/audio/fa18_afterburner_loop.wav",
+   "sites": [
+    "src/audio.rs:857"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_afterburner_rumble_loop.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_afterburner_rumble_loop.wav",
+   "bytes": 2116844,
+   "sha256": "c4f35f7901e0f165fab913dbe773fde80c52fff8315b2802b0cb821250529232",
+   "src": "assets/audio/fa18_afterburner_rumble_loop.wav",
+   "sites": [
+    "src/audio.rs:858"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_cockpit_loop.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_cockpit_loop.wav",
+   "bytes": 2116844,
+   "sha256": "bcbf363ad70c1afd58084073f4b59db201359eac4d404b9cba3f8f6aeb576b7c",
+   "src": "assets/audio/fa18_cockpit_loop.wav",
+   "sites": [
+    "src/audio.rs:860"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_idle_loop.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_idle_loop.wav",
+   "bytes": 2116844,
+   "sha256": "83824e6bd52ce745efa4905e8eb9496f9bcec603f861b14691d2e6e2d51652e4",
+   "src": "assets/audio/fa18_idle_loop.wav",
+   "sites": [
+    "src/audio.rs:855"
+   ]
+  },
+  {
+   "id": "audio/fighter/fa18_mil_loop.wav",
+   "group": "audio/fighter",
+   "path": "assets/audio/fighter/fa18_mil_loop.wav",
+   "bytes": 2116844,
+   "sha256": "de0a547e3e6e3bf6f35490b69a430969152bcb14693f4b0486d6259ba6c1b1b5",
+   "src": "assets/audio/fa18_mil_loop.wav",
+   "sites": [
+    "src/audio.rs:856"
+   ]
+  },
+  {
+   "id": "menu/music/chords1.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/chords1.ogg",
+   "bytes": 882223,
+   "sha256": "f11b384100a7aebb67ab558bcf2a8f297097367bf3526d24a47f40de9f6985e1",
+   "src": "assets/audio/menu/chords1.ogg",
+   "sites": [
+    "src/audio/music.rs:35"
+   ]
+  },
+  {
+   "id": "menu/music/chords2.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/chords2.ogg",
+   "bytes": 899624,
+   "sha256": "99258c82275b2f2b4958b7f8d965acb6a4202747ecdce4621d0755a431a48f44",
+   "src": "assets/audio/menu/chords2.ogg",
+   "sites": [
+    "src/audio/music.rs:36"
+   ]
+  },
+  {
+   "id": "menu/music/chords3.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/chords3.ogg",
+   "bytes": 599657,
+   "sha256": "2b9dae968297c8616db9c6eb24587563e744b568e64585c43df206a9fd3c7d93",
+   "src": "assets/audio/menu/chords3.ogg",
+   "sites": [
+    "src/audio/music.rs:37"
+   ]
+  },
+  {
+   "id": "menu/music/chords4.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/chords4.ogg",
+   "bytes": 578243,
+   "sha256": "c615c242fc146e088e5d9403f6b44072a30bc9a5c6c4c566089e3336a2046f1e",
+   "src": "assets/audio/menu/chords4.ogg",
+   "sites": [
+    "src/audio/music.rs:38"
+   ]
+  },
+  {
+   "id": "menu/music/flyby1.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/flyby1.ogg",
+   "bytes": 113538,
+   "sha256": "ad4963e1a4ee9090c82cf17712086f0d77b90f589b4cb96d736aaea05c4c1c82",
+   "src": "assets/audio/menu/flyby1.ogg",
+   "sites": [
+    "src/audio/music.rs:41"
+   ]
+  },
+  {
+   "id": "menu/music/flyby2.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/flyby2.ogg",
+   "bytes": 74167,
+   "sha256": "2f895464a91224b7b407c4daabaa9875e7652e0b71499555f7ad9b2f6dfb05d7",
+   "src": "assets/audio/menu/flyby2.ogg",
+   "sites": [
+    "src/audio/music.rs:42"
+   ]
+  },
+  {
+   "id": "menu/music/flyby3.ogg",
+   "group": "menu/music",
+   "path": "assets/menu/music/flyby3.ogg",
+   "bytes": 98798,
+   "sha256": "29300531f9dc6e5e9a1bddcb56f85eb56c243ee95c3e78574e37e687b660abce",
+   "src": "assets/audio/menu/flyby3.ogg",
+   "sites": [
+    "src/audio/music.rs:43"
+   ]
+  },
+  {
+   "id": "aircraft/b2/b2.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/b2/b2.bin.gz",
+   "bytes": 1289894,
+   "sha256": "cbc590c39e785819d94a247a7f7d43096e51ae902c20c7bdbd0a11de5caceceb",
+   "src": "assets/b2.bin.gz",
+   "sites": [
+    "src/aircraft/b2/mod.rs:411"
+   ]
+  },
+  {
+   "id": "aircraft/b2/b2_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/b2/b2_paint.jpg",
+   "bytes": 1333651,
+   "sha256": "a4f55b707dcd4fac3bcf0033f86d3dd4e0192b11805410e70c2ff03a9464b61e",
+   "src": "assets/b2_paint.jpg",
+   "sites": [
+    "src/aircraft/b2/mod.rs:544"
+   ]
+  },
+  {
+   "id": "deferred/balloon_crew.json",
+   "group": "deferred",
+   "path": "assets/deferred/balloon_crew.json",
+   "bytes": 711,
+   "sha256": "91c87cdaddd78c9cd713e6596d910f451080c1035ecee35979d8d3899f6a144f",
+   "src": "assets/balloon_crew.json",
+   "sites": [
+    "src/balloons.rs:737"
+   ]
+  },
+  {
+   "id": "deferred/balloon_people.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/balloon_people.bin.gz",
+   "bytes": 9552226,
+   "sha256": "1080e8229966a69088429758151814dda1bf2ee132e1166686e79d0388c8855e",
+   "src": "assets/balloon_people.bin.gz",
+   "sites": [
+    "src/scenery.rs:374",
+    "src/scenery.rs:384"
+   ]
+  },
+  {
+   "id": "deferred/balloons.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/balloons.bin.gz",
+   "bytes": 2390861,
+   "sha256": "d92a574f9d3f6ba78bbe57a8d7d977acdc8c936adcf5034b8d3ffdceaa381bed",
+   "src": "assets/balloons.bin.gz",
+   "sites": [
+    "src/balloons.rs:98",
+    "src/balloons.rs:839"
+   ]
+  },
+  {
+   "id": "deferred/birds.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/birds.bin.gz",
+   "bytes": 40609,
+   "sha256": "43895633e783eaec83dad143354f406dcf76274302270f81b4d3003b9b3bbdee",
+   "src": "assets/birds.bin.gz",
+   "sites": [
+    "src/birds.rs:148"
+   ]
+  },
+  {
+   "id": "deferred/cifp.tsv.gz",
+   "group": "deferred",
+   "path": "assets/deferred/cifp.tsv.gz",
+   "bytes": 3307514,
+   "sha256": "8fe4b9dc3547f479347065949b8d1ea24484f19419019e45e987947cfa54d39a",
+   "src": "assets/cifp.tsv.gz",
+   "sites": [
+    "src/navdata.rs:355",
+    "src/navdata.rs:628"
+   ]
+  },
+  {
+   "id": "aircraft/concorde/concorde.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/concorde/concorde.bin.gz",
+   "bytes": 611267,
+   "sha256": "cd02bab30e854af1a0c37776fdea5ecc52c74473ed955b5e2bb857865a96dc44",
+   "src": "assets/concorde.bin.gz",
+   "sites": [
+    "src/aircraft/concorde/mod.rs:255"
+   ]
+  },
+  {
+   "id": "aircraft/concorde/concorde_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/concorde/concorde_paint.jpg",
+   "bytes": 732256,
+   "sha256": "321410a8993836e3628014af9f112c8edd2d5890f4f69cab750290e984da6423",
+   "src": "assets/concorde_paint.jpg",
+   "sites": [
+    "src/aircraft/concorde/mod.rs:368"
+   ]
+  },
+  {
+   "id": "aircraft/f22/f22.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/f22/f22.bin.gz",
+   "bytes": 502099,
+   "sha256": "ed9435ea5324aa3692aff03f23d3f4facfc08324929da62ad84718af60beb94b",
+   "src": "assets/f22.bin.gz",
+   "sites": [
+    "src/aircraft/f22/mod.rs:201"
+   ]
+  },
+  {
+   "id": "aircraft/f22/f22_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/f22/f22_paint.jpg",
+   "bytes": 811286,
+   "sha256": "8509dd55e549b887bcf58ab81b89ab7ce210186a030fb954e716db6ced2ec5aa",
+   "src": "assets/f22_paint.jpg",
+   "sites": [
+    "src/aircraft/f22/mod.rs:302"
+   ]
+  },
+  {
+   "id": "aircraft/f4/f4.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/f4/f4.bin.gz",
+   "bytes": 638182,
+   "sha256": "d9e78769d522209f6d791dfb41f3e93b0c979540ddf5a555fe6e9ab100e2e17a",
+   "src": "assets/f4.bin.gz",
+   "sites": [
+    "src/aircraft/f4/mod.rs:211"
+   ]
+  },
+  {
+   "id": "aircraft/f4/f4_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/f4/f4_paint.jpg",
+   "bytes": 1179779,
+   "sha256": "b2f86309721881eb8b352e4a9174940d1b06bfceee93147b95929494b012076d",
+   "src": "assets/f4_paint.jpg",
+   "sites": [
+    "src/aircraft/f4/mod.rs:317"
+   ]
+  },
+  {
+   "id": "aircraft/fa18/fa18.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/fa18/fa18.bin.gz",
+   "bytes": 649276,
+   "sha256": "597f05fb1834d76719f72bdc7e98bbd4e1cd1d0270d9708e20cf8add67d848c9",
+   "src": "assets/fa18.bin.gz",
+   "sites": [
+    "src/aircraft/fa18/mod.rs:268"
+   ]
+  },
+  {
+   "id": "aircraft/fa18/fa18_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/fa18/fa18_paint.jpg",
+   "bytes": 529129,
+   "sha256": "d0e50a145c211a7c252d98786e9367658ce51834222e423f990aa7993e3cd876",
+   "src": "assets/fa18_paint.jpg",
+   "sites": [
+    "src/aircraft/fa18/mod.rs:376"
+   ]
+  },
+  {
+   "id": "world/frequencies.tsv.gz",
+   "group": "world",
+   "path": "assets/world/frequencies.tsv.gz",
+   "bytes": 131293,
+   "sha256": "320fe5a697234603986b072c7df8e8e9e97c3066a3f2dec8df2975bc04c38334",
+   "src": "assets/frequencies.tsv.gz",
+   "sites": [
+    "src/atc.rs:112"
+   ]
+  },
+  {
+   "id": "aircraft/g650/g650.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/g650/g650.bin.gz",
+   "bytes": 1235393,
+   "sha256": "f6b6f45ff84a9fab874de9d6ac940a9582cd7d8574cd40ddda00758c6f3f2904",
+   "src": "assets/g650.bin.gz",
+   "sites": [
+    "src/aircraft/g650/mod.rs:521"
+   ]
+  },
+  {
+   "id": "aircraft/g650/g650_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/g650/g650_paint.jpg",
+   "bytes": 1047057,
+   "sha256": "9129d5ba1ad48b4839fba4543600ff3e0ede339bde92091ff31d085f773c4b7b",
+   "src": "assets/g650_paint.jpg",
+   "sites": [
+    "src/aircraft/g650/mod.rs:656"
+   ]
+  },
+  {
+   "id": "aircraft/g650/g650_plain.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/g650/g650_plain.jpg",
+   "bytes": 992100,
+   "sha256": "34141ac6bfd21bfee95b4639fe5b31392b64430e5061f617c63220ed92aaafb8",
+   "src": "assets/g650_plain.jpg",
+   "sites": [
+    "src/aircraft/g650/mod.rs:655"
+   ]
+  },
+  {
+   "id": "boot/ui/google_maps_logo.png",
+   "group": "boot",
+   "path": "assets/boot/ui/google_maps_logo.png",
+   "bytes": 4862,
+   "sha256": "fd614190c3b69833d1236c1553e4bcfa2bc928eb5082850065e653cfa2bb7d08",
+   "src": "assets/google_maps_logo.png",
+   "sites": [
+    "src/game/pages.rs:400"
+   ]
+  },
+  {
+   "id": "deferred/lighthouses.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/lighthouses.bin.gz",
+   "bytes": 189299,
+   "sha256": "5e797ba74e18b2ff492e84e3f1ee7b5bc0b956a17d397a75d15837e1758ee777",
+   "src": "assets/lighthouses.bin.gz",
+   "sites": [
+    "src/lighthouses.rs:295"
+   ]
+  },
+  {
+   "id": "boot/locales/eng.lng",
+   "group": "boot",
+   "path": "assets/boot/locales/eng.lng",
+   "bytes": 103505,
+   "sha256": "561551690ea2619ff2d7f2a4cd8a91363ff47e19f0ad1f7c8fba4e2f2cef518b",
+   "src": "assets/locales/eng.lng",
+   "sites": [
+    "src/approachcoach.rs:2105",
+    "src/i18n.rs:48"
+   ]
+  },
+  {
+   "id": "boot/locales/fr.lng",
+   "group": "boot",
+   "path": "assets/boot/locales/fr.lng",
+   "bytes": 111067,
+   "sha256": "52b5d2d63f20b0db015cd01a02eee06ec215b136ea641ad2f1e8a71c81cc0c8c",
+   "src": "assets/locales/fr.lng",
+   "sites": [
+    "src/approachcoach.rs:2146",
+    "src/i18n.rs:49"
+   ]
+  },
+  {
+   "id": "boot/locales/ko.lng",
+   "group": "boot",
+   "path": "assets/boot/locales/ko.lng",
+   "bytes": 47601,
+   "sha256": "fd284eafa8013de667b74bfdbcb25bd8fcb6332b1649aa640355c0925a0811be",
+   "src": "assets/locales/ko.lng",
+   "sites": [
+    "src/i18n.rs:50"
+   ]
+  },
+  {
+   "id": "world/navaids.tsv.gz",
+   "group": "world",
+   "path": "assets/world/navaids.tsv.gz",
+   "bytes": 232569,
+   "sha256": "c532fe56c4b200c59df3dfc805ecd11462efc51d7c5c48e9089585562cf478e4",
+   "src": "assets/navaids.tsv.gz",
+   "sites": [
+    "src/nav.rs:71"
+   ]
+  },
+  {
+   "id": "deferred/night_lights.bin",
+   "group": "deferred",
+   "path": "assets/deferred/night_lights.bin",
+   "bytes": 26021591,
+   "sha256": "250b6327a8180280911c537789ec4ce835767fa7a872e547a03a9591e3decba4",
+   "src": "assets/night_lights.bin",
+   "sites": [
+    "src/sources.rs:1000"
+   ]
+  },
+  {
+   "id": "deferred/pylons.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/pylons.bin.gz",
+   "bytes": 275422,
+   "sha256": "369e0582f1779c8e3c5a3194f6ae2cdd461e048c79a24eeea4ade7b5dbda83a1",
+   "src": "assets/pylons.bin.gz",
+   "sites": [
+    "src/power.rs:58"
+   ]
+  },
+  {
+   "id": "deferred/pylons.json",
+   "group": "deferred",
+   "path": "assets/deferred/pylons.json",
+   "bytes": 1219,
+   "sha256": "47bdae6653b54582738be84316cf5b733f3f0e94b27601d955d814e76a7b8c35",
+   "src": "assets/pylons.json",
+   "sites": [
+    "src/power.rs:59"
+   ]
+  },
+  {
+   "id": "scenery/ebaw/pack.bin.gz",
+   "group": "scenery",
+   "path": "assets/scenery/ebaw/pack.bin.gz",
+   "bytes": 4648275,
+   "sha256": "ec7497287f58ccb0a9fb8fb4759d99064c61fd8aa32de8215bbed457bb8a20ae",
+   "src": "assets/scenery/ebaw/pack.bin.gz",
+   "sites": [
+    "src/scenery.rs:19"
+   ]
+  },
+  {
+   "id": "aircraft/sr71/sr71.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/sr71/sr71.bin.gz",
+   "bytes": 632692,
+   "sha256": "67573946e34cf2fb31523bd9776c1725d082cde70f803defa3187dbc45b75336",
+   "src": "assets/sr71.bin.gz",
+   "sites": [
+    "src/aircraft/sr71/mod.rs:223"
+   ]
+  },
+  {
+   "id": "aircraft/sr71/sr71_paint.jpg",
+   "group": "aircraft",
+   "path": "assets/aircraft/sr71/sr71_paint.jpg",
+   "bytes": 765963,
+   "sha256": "edfe5d77a7ee18fbed005386568212b945d517f1df46e2e89345d8cdc77710d6",
+   "src": "assets/sr71_paint.jpg",
+   "sites": [
+    "src/aircraft/sr71/mod.rs:341"
+   ]
+  },
+  {
+   "id": "deferred/stacks.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/stacks.bin.gz",
+   "bytes": 651131,
+   "sha256": "3213fe16bf1e98be605c42468baf723bf31ea46faa50287d448be4ec78eb5e69",
+   "src": "assets/stacks.bin.gz",
+   "sites": [
+    "src/smoke.rs:221"
+   ]
+  },
+  {
+   "id": "aircraft/starship/starship.bin.gz",
+   "group": "aircraft",
+   "path": "assets/aircraft/starship/starship.bin.gz",
+   "bytes": 537732,
+   "sha256": "b73e8ea7cfd45f2472d0e540a3148e8de3c9924c7f2634a67d11d09860fc8e60",
+   "src": "assets/starship.bin.gz",
+   "sites": [
+    "src/aircraft/starship/mod.rs:100"
+   ]
+  },
+  {
+   "id": "boot/ui/career.jpg",
+   "group": "boot",
+   "path": "assets/boot/ui/career.jpg",
+   "bytes": 89156,
+   "sha256": "a472df1052eac62dff6f887a211a0755ee96ab1848a1cef202174bdb21776a19",
+   "src": "assets/ui/career.jpg",
+   "sites": [
+    "src/mainmenu.rs:25"
+   ]
+  },
+  {
+   "id": "boot/ui/free.jpg",
+   "group": "boot",
+   "path": "assets/boot/ui/free.jpg",
+   "bytes": 115094,
+   "sha256": "1b8bd3c585cfb40c4b704b913c15208a72a87cd8ed65735669ac5a18057034cf",
+   "src": "assets/ui/free.jpg",
+   "sites": [
+    "src/mainmenu.rs:24"
+   ]
+  },
+  {
+   "id": "boot/ui/globe.jpg",
+   "group": "boot",
+   "path": "assets/boot/ui/globe.jpg",
+   "bytes": 286266,
+   "sha256": "70563841b89cd21cab53d78ee129cf78d479b8ecfa6248a502b2a6c36f9eba18",
+   "src": "assets/ui/globe.jpg",
+   "sites": [
+    "src/bin/fableflight-launcher/main.rs:36",
+    "src/mainmenu.rs:17"
+   ]
+  },
+  {
+   "id": "deferred/wind_turbine.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/wind_turbine.bin.gz",
+   "bytes": 109670,
+   "sha256": "27845e75fe2d5f1b8a078534ced3104031fc3384bb5cc6d720b6e6dd786176ea",
+   "src": "assets/wind_turbine.bin.gz",
+   "sites": [
+    "src/turbines.rs:56"
+   ]
+  },
+  {
+   "id": "deferred/wind_turbines.bin.gz",
+   "group": "deferred",
+   "path": "assets/deferred/wind_turbines.bin.gz",
+   "bytes": 2303483,
+   "sha256": "fbba94c00889e977f88c55b08b021b477069dba61122c8dc1123d17378c13c50",
+   "src": "assets/wind_turbines.bin.gz",
+   "sites": [
+    "src/turbines.rs:174"
+   ]
+  }
+ ],
+ "embedded": [
+  {
+   "src": "assets/fonts/Barlow-Medium.ttf",
+   "bytes": 103536,
+   "sites": [
+    "src/bin/fableflight-launcher/style.rs:32",
+    "src/menu.rs:315"
+   ]
+  },
+  {
+   "src": "assets/fonts/Barlow-Regular.ttf",
+   "bytes": 104068,
+   "sites": [
+    "src/bin/fableflight-launcher/style.rs:31",
+    "src/menu.rs:314"
+   ]
+  },
+  {
+   "src": "assets/fonts/Barlow-SemiBold.ttf",
+   "bytes": 108348,
+   "sites": [
+    "src/bin/fableflight-launcher/style.rs:33",
+    "src/menu.rs:316"
+   ]
+  },
+  {
+   "src": "assets/fonts/BarlowCondensed-Bold.ttf",
+   "bytes": 109912,
+   "sites": [
+    "src/bin/fableflight-launcher/style.rs:34",
+    "src/menu.rs:317"
+   ]
+  },
+  {
+   "src": "assets/fonts/IBMPlexMono-Medium.ttf",
+   "bytes": 136704,
+   "sites": [
+    "src/bin/fableflight-launcher/style.rs:35",
+    "src/menu.rs:318"
+   ]
+  },
+  {
+   "src": "src/shaders/airfield.wgsl",
+   "bytes": 11331,
+   "sites": [
+    "src/render.rs:2935"
+   ]
+  },
+  {
+   "src": "src/shaders/ao.wgsl",
+   "bytes": 6239,
+   "sites": [
+    "src/core16.rs:179",
+    "src/render.rs:2942"
+   ]
+  },
+  {
+   "src": "src/shaders/atmlut.wgsl",
+   "bytes": 9245,
+   "sites": [
+    "src/render.rs:2921"
+   ]
+  },
+  {
+   "src": "src/shaders/boatwake.wgsl",
+   "bytes": 8346,
+   "sites": [
+    "src/boatwake.rs:312"
+   ]
+  },
+  {
+   "src": "src/shaders/buildings.wgsl",
+   "bytes": 23741,
+   "sites": [
+    "src/render.rs:2924"
+   ]
+  },
+  {
+   "src": "src/shaders/clouds.wgsl",
+   "bytes": 108535,
+   "sites": [
+    "src/render.rs:2928"
+   ]
+  },
+  {
+   "src": "src/shaders/common.wgsl",
+   "bytes": 172952,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2348",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/core16.rs:176",
+    "src/gust.rs:489",
+    "src/morning.rs:605",
+    "src/render.rs:2896",
+    "src/render.rs:2896",
+    "src/snow.rs:420",
+    "src/snowtrack.rs:550"
+   ]
+  },
+  {
+   "src": "src/shaders/composite.wgsl",
+   "bytes": 42422,
+   "sites": [
+    "src/core16.rs:177",
+    "src/render.rs:2927"
+   ]
+  },
+  {
+   "src": "src/shaders/contrails.wgsl",
+   "bytes": 15955,
+   "sites": [
+    "src/render.rs:2945"
+   ]
+  },
+  {
+   "src": "src/shaders/csmix.wgsl",
+   "bytes": 1383,
+   "sites": [
+    "src/render.rs:3385"
+   ]
+  },
+  {
+   "src": "src/shaders/deck350.wgsl",
+   "bytes": 81744,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2349",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/deck650.wgsl",
+   "bytes": 61567,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2349",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/deck747.wgsl",
+   "bytes": 36396,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2349",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/detail.wgsl",
+   "bytes": 16671,
+   "sites": [
+    "src/render.rs:2412"
+   ]
+  },
+  {
+   "src": "src/shaders/facade.wgsl",
+   "bytes": 32216,
+   "sites": [
+    "src/render.rs:2902"
+   ]
+  },
+  {
+   "src": "src/shaders/fluid_common.wgsl",
+   "bytes": 3116,
+   "sites": [
+    "src/fluid.rs:401"
+   ]
+  },
+  {
+   "src": "src/shaders/fluid_draw.wgsl",
+   "bytes": 8730,
+   "sites": [
+    "src/fluid.rs:410"
+   ]
+  },
+  {
+   "src": "src/shaders/fluid_sim.wgsl",
+   "bytes": 21581,
+   "sites": [
+    "src/fluid.rs:409"
+   ]
+  },
+  {
+   "src": "src/shaders/fsr3.wgsl",
+   "bytes": 30864,
+   "sites": [
+    "src/fsr3.rs:131"
+   ]
+  },
+  {
+   "src": "src/shaders/hiz.wgsl",
+   "bytes": 1139,
+   "sites": [
+    "src/render.rs:3321"
+   ]
+  },
+  {
+   "src": "src/shaders/inst.wgsl",
+   "bytes": 31295,
+   "sites": [
+    "src/render.rs:2938"
+   ]
+  },
+  {
+   "src": "src/shaders/lights.wgsl",
+   "bytes": 3580,
+   "sites": [
+    "src/render.rs:2936"
+   ]
+  },
+  {
+   "src": "src/shaders/lut.wgsl",
+   "bytes": 3581,
+   "sites": [
+    "src/render.rs:2920"
+   ]
+  },
+  {
+   "src": "src/shaders/noise3d.wgsl",
+   "bytes": 1905,
+   "sites": [
+    "src/render.rs:3083"
+   ]
+  },
+  {
+   "src": "src/shaders/nuke.wgsl",
+   "bytes": 53110,
+   "sites": [
+    "src/render.rs:3826"
+   ]
+  },
+  {
+   "src": "src/shaders/ocean.wgsl",
+   "bytes": 12279,
+   "sites": [
+    "src/ocean.rs:639"
+   ]
+  },
+  {
+   "src": "src/shaders/particles_draw.wgsl",
+   "bytes": 13350,
+   "sites": [
+    "src/render.rs:2931"
+   ]
+  },
+  {
+   "src": "src/shaders/particles_sim.wgsl",
+   "bytes": 2215,
+   "sites": [
+    "src/render.rs:2930"
+   ]
+  },
+  {
+   "src": "src/shaders/photo.wgsl",
+   "bytes": 14772,
+   "sites": [
+    "src/core16.rs:178",
+    "src/render.rs:2923"
+   ]
+  },
+  {
+   "src": "src/shaders/pit18.wgsl",
+   "bytes": 52398,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2349",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/plane.wgsl",
+   "bytes": 291586,
+   "sites": [
+    "src/aircraft/a350/deck.rs:2348",
+    "src/aircraft/b747/deck.rs:2758",
+    "src/aircraft/c130/deck.rs:2257",
+    "src/aircraft/c130/deck.rs:2273",
+    "src/aircraft/c130/dims.rs:1039",
+    "src/aircraft/c130/paint.rs:85",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/post.wgsl",
+   "bytes": 16924,
+   "sites": [
+    "src/render.rs:2929",
+    "src/upscale.rs:293"
+   ]
+  },
+  {
+   "src": "src/shaders/precip.wgsl",
+   "bytes": 13757,
+   "sites": [
+    "src/render.rs:2944"
+   ]
+  },
+  {
+   "src": "src/shaders/resolve.wgsl",
+   "bytes": 589,
+   "sites": [
+    "src/render.rs:2946"
+   ]
+  },
+  {
+   "src": "src/shaders/roads.wgsl",
+   "bytes": 4737,
+   "sites": [
+    "src/render.rs:2934"
+   ]
+  },
+  {
+   "src": "src/shaders/scenery.wgsl",
+   "bytes": 6947,
+   "sites": [
+    "src/render.rs:3696"
+   ]
+  },
+  {
+   "src": "src/shaders/shore.wgsl",
+   "bytes": 8455,
+   "sites": [
+    "src/shore.rs:185"
+   ]
+  },
+  {
+   "src": "src/shaders/skin320.wgsl",
+   "bytes": 22853,
+   "sites": [
+    "src/aircraft/b747/deck.rs:2758",
+    "src/render.rs:2904"
+   ]
+  },
+  {
+   "src": "src/shaders/sky.wgsl",
+   "bytes": 13282,
+   "sites": [
+    "src/render.rs:2903"
+   ]
+  },
+  {
+   "src": "src/shaders/smoke.wgsl",
+   "bytes": 11981,
+   "sites": [
+    "src/render.rs:3781",
+    "src/smoke.rs:1217"
+   ]
+  },
+  {
+   "src": "src/shaders/taa.wgsl",
+   "bytes": 5621,
+   "sites": [
+    "src/render.rs:2943"
+   ]
+  },
+  {
+   "src": "src/shaders/terrain.wgsl",
+   "bytes": 72854,
+   "sites": [
+    "src/render.rs:2922"
+   ]
+  },
+  {
+   "src": "src/shaders/trees.wgsl",
+   "bytes": 64170,
+   "sites": [
+    "src/render.rs:2937",
+    "src/trees.rs:1175"
+   ]
+  },
+  {
+   "src": "src/shaders/vol.wgsl",
+   "bytes": 7292,
+   "sites": [
+    "src/render.rs:2941"
+   ]
+  },
+  {
+   "src": "src/shaders/vr_hand.wgsl",
+   "bytes": 2325,
+   "sites": [
+    "src/render.rs:4090"
+   ]
+  },
+  {
+   "src": "src/shaders/vr_ui.wgsl",
+   "bytes": 9120,
+   "sites": [
+    "src/render.rs:4187"
+   ]
+  },
+  {
+   "src": "src/shaders/wires.wgsl",
+   "bytes": 2921,
+   "sites": [
+    "src/render.rs:3702"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "src": "assets/custom-example/aircraft.json",
+   "bytes": 705,
+   "sites": [
+    "src/custom.rs:372"
+   ]
+  },
+  {
+   "src": "assets/testdata/cifp_fixture.tsv",
+   "bytes": 3705,
+   "sites": [
+    "src/navdata.rs:608"
+   ]
+  },
+  {
+   "src": "assets/testdata/dtpp_fixture.xml",
+   "bytes": 43942,
+   "sites": [
+    "src/plates.rs:297",
+    "src/plates.rs:303"
+   ]
+  },
+  {
+   "src": "assets/ui/discord.png",
+   "bytes": 3079,
+   "sites": [
+    "src/bin/fableflight-launcher/main.rs:38"
+   ]
+  },
+  {
+   "src": "assets/ui/github.png",
+   "bytes": 3731,
+   "sites": [
+    "src/bin/fableflight-launcher/main.rs:37"
+   ]
+  },
+  {
+   "src": "assets/ui/launcher_icon.png",
+   "bytes": 32356,
+   "sites": [
+    "src/bin/fableflight-launcher/main.rs:39"
+   ]
+  },
+  {
+   "src": "src/approachcoach.rs",
+   "bytes": 114109,
+   "sites": [
+    "src/approachcoach.rs:2147"
+   ]
+  },
+  {
+   "src": "src/game/pages.rs",
+   "bytes": 44863,
+   "sites": [
+    "src/approachcoach.rs:2147"
+   ]
+  },
+  {
+   "src": "src/menu.rs",
+   "bytes": 81589,
+   "sites": [
+    "src/approachcoach.rs:2147"
+   ]
+  }
+ ]
+}
