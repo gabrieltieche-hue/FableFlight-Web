@@ -113,6 +113,7 @@
     <h2 id="errorTitle">WebGPU indisponible</h2>
     <div id="errorBody"></div>
     <p><a href="probe-webgpu.html">Ouvrir la sonde WebGPU</a> pour mesurer ce que cet appareil expose réellement.</p>
+    <p><a href="?minimal=1">Test minimal WebGPU</a> : un triangle, aucun asset du jeu — prouve si le device/surface tient seul.</p>
     <p id="diag"></p>
     <button class="btn" id="errorTouchBtn">Tester quand même les contrôles tactiles</button>
   </div>
@@ -280,7 +281,50 @@ document.getElementById('retryBtn').addEventListener('click', function () { load
       (fetch du .wasm avec lecture du flux avant init).
    Tant que WASM_ENTRY vaut null, on s'arrête après l'étape 2 en le disant.
    ====================================================================== */
+
+/* Chantier Z: ?minimal=1 — trivial WebGPU loop (clear + triangle),
+   no game asset/pipeline at all. Proves device+surface presentation
+   holds on the tablet independently of the game. */
+async function runMinimal() {
+  loadingEl.style.display = 'flex'; errorEl.style.display = 'none';
+  FableShell.setProgress(0.2, 'Test minimal WebGPU…');
+  try {
+    var adapter = await navigator.gpu.requestAdapter();
+    if (!adapter) { showError('Test minimal', '<p>Aucun adapter WebGPU.</p>'); return; }
+    var device = await adapter.requestDevice();
+    var info = adapter.info || {};
+    device.lost.then(function (i) {
+      showError('Test minimal : device perdu', '<p><code>' + i.reason + ' : ' + i.message + '</code></p><p>Frames présentées : ' + frames + ' en ' + ((performance.now()-t0)/1000).toFixed(1) + ' s</p>');
+    });
+    var ctx = canvas.getContext('webgpu');
+    var fmt = navigator.gpu.getPreferredCanvasFormat();
+    canvas.width = Math.max(1, Math.round(innerWidth * devicePixelRatio));
+    canvas.height = Math.max(1, Math.round(innerHeight * devicePixelRatio));
+    ctx.configure({ device: device, format: fmt, alphaMode: 'opaque' });
+    var mod = device.createShaderModule({ code: '@vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f { var p = array(vec2f(0.0,0.6), vec2f(-0.6,-0.5), vec2f(0.6,-0.5)); return vec4f(p[i], 0.0, 1.0); } @fragment fn fs() -> @location(0) vec4f { return vec4f(0.18,0.49,0.96,1.0); }' });
+    var pipe = device.createRenderPipeline({ layout: 'auto', vertex: { module: mod, entryPoint: 'vs' }, fragment: { module: mod, entryPoint: 'fs', targets: [{ format: fmt }] }, primitive: { topology: 'triangle-list' } });
+    var frames = 0; var t0 = performance.now();
+    placeholderOn = false; drawPlaceholder();
+    function frame() {
+      var enc = device.createCommandEncoder();
+      var rp = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', clearValue: { r: 0.012, g: 0.03, b: 0.07, a: 1 }, storeOp: 'store' }] });
+      rp.setPipeline(pipe); rp.draw(3); rp.end();
+      device.queue.submit([enc.finish()]);
+      frames++;
+      if (frames % 30 === 0) {
+        FableShell.setProgress(1, 'Test minimal OK — triangle WebGPU');
+        FableShell.setDetail('GPU : ' + [info.vendor, info.architecture].filter(Boolean).join(' ') + ' · frames présentées : ' + frames + ' · ' + ((performance.now()-t0)/1000).toFixed(1) + ' s · si ça tient, le device/surface est sain et le souci est dans le jeu.');
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  } catch (e) {
+    showError('Test minimal en échec', '<p><code>' + (e && e.message ? e.message : e) + '</code></p>');
+  }
+}
+
 async function loadGame() {
+  if (params.get('minimal') === '1') { runMinimal(); return; }
   errorEl.style.display = 'none';
   loadingEl.style.display = 'flex';
   document.getElementById('loadBtns').style.display = 'none';
