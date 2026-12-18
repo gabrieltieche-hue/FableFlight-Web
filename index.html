@@ -185,6 +185,13 @@ function diagText() {
 
 function showError(title, html) {
   loadingEl.style.display = 'none';
+  /* v10: GPU/wasm not wired up — never leave live-looking touch
+     controls (Vol rapide etc.) floating over a dead game. */
+  window.__fableDead = true;
+  var touchEl = document.getElementById('touch');
+  if (touchEl) touchEl.style.display = 'none';
+  var cornerEl = document.getElementById('cornerBtns');
+  if (cornerEl) cornerEl.style.display = 'none';
   document.getElementById('errorTitle').textContent = title;
   document.getElementById('errorBody').innerHTML = html;
   document.getElementById('diag').textContent = diagText();
@@ -378,9 +385,9 @@ async function loadGame() {
   try {
     FableShell.setProgress(0.45, 'Chargement du module wasm…');
     var diag2 = params.get('diag2');
-    // v9: ?v=9 (or any ?v=) cache-busts JS+wasm together, so the
+    // v10: ?v=10 (or any ?v=) cache-busts JS+wasm together, so the
     // tablet can never run a stale mix. Diag2 stays explicit-only.
-    var ver = diag2 ? 'diag2' : (params.get('v') || '9');
+    var ver = diag2 ? 'diag2' : (params.get('v') || '10');
     var mod = await import(WASM_ENTRY + '?v=' + encodeURIComponent(ver));
     if (typeof mod.default === 'function') {
       await mod.default({ module_or_path: './pkg/fablegame_bg.wasm?v=' + encodeURIComponent(ver) });
@@ -410,6 +417,8 @@ async function loadGame() {
 function escHtml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 window.addEventListener('error', function (e) {
   if (e.message && e.message.indexOf('ResizeObserver') !== -1) return;
+  /* A released finger racing setPointerCapture is not a game crash. */
+  if (e.message && e.message.indexOf('setPointerCapture') !== -1) return;
   showError('Erreur JavaScript', '<p><code>' + escHtml(e.message || e.type) + '</code></p>' +
     (e.filename ? '<p><code>' + escHtml(e.filename + ':' + e.lineno) + '</code></p>' : ''));
 });
