@@ -378,10 +378,12 @@ async function loadGame() {
   try {
     FableShell.setProgress(0.45, 'Chargement du module wasm…');
     var diag2 = params.get('diag2');
-    var mod = await import(diag2 ? WASM_ENTRY + '?v=diag2' : WASM_ENTRY);
+    // v9: ?v=9 (or any ?v=) cache-busts JS+wasm together, so the
+    // tablet can never run a stale mix. Diag2 stays explicit-only.
+    var ver = diag2 ? 'diag2' : (params.get('v') || '9');
+    var mod = await import(WASM_ENTRY + '?v=' + encodeURIComponent(ver));
     if (typeof mod.default === 'function') {
-      if (diag2) await mod.default({ module_or_path: './pkg/fablegame_bg.wasm?v=diag2' });
-      else await mod.default(); // init() wasm-bindgen
+      await mod.default({ module_or_path: './pkg/fablegame_bg.wasm?v=' + encodeURIComponent(ver) });
     }
     FableShell.setProgress(0.85, 'Démarrage du moteur…');
     placeholderOn = false; drawPlaceholder();
