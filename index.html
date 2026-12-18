@@ -377,8 +377,12 @@ async function loadGame() {
 
   try {
     FableShell.setProgress(0.45, 'Chargement du module wasm…');
-    var mod = await import(WASM_ENTRY);
-    if (typeof mod.default === 'function') await mod.default(); // init() wasm-bindgen
+    var diag2 = params.get('diag2');
+    var mod = await import(diag2 ? WASM_ENTRY + '?v=diag2' : WASM_ENTRY);
+    if (typeof mod.default === 'function') {
+      if (diag2) await mod.default({ module_or_path: './pkg/fablegame_bg.wasm?v=diag2' });
+      else await mod.default(); // init() wasm-bindgen
+    }
     FableShell.setProgress(0.85, 'Démarrage du moteur…');
     placeholderOn = false; drawPlaceholder();
     if (typeof mod.start === 'function') mod.start(canvas);
@@ -412,8 +416,164 @@ window.addEventListener('unhandledrejection', function (e) {
   showError('Erreur JavaScript (promesse)', '<p><code>' + escHtml(r && r.message ? r.message : r) + '</code></p>');
 });
 
+/* ============================================================ diag2
+   Bisection dans le vrai jeu (18/12/2026, après diag1 tout vert).
+   ?diag2=run : écran de départ puis séquence automatique, un étage
+   par chargement de page frais, résultats en localStorage. Sans
+   ?diag2, le jeu est strictement inchangé. */
+var DIAG2_STAGES = [
+  { n:1, secs:6,  name:'1 · Shell seul', desc:'Page + tactile + diagnostic adapter, aucun wasm, aucun contexte WebGPU.' },
+  { n:2, secs:8,  name:'2 · Wasm + assets de boot', desc:'Vrai boot jusqu\'aux assets, sans device ni renderer.' },
+  { n:3, secs:10, name:'3 · Renderer + egui sans Game', desc:'Vrai Renderer complet, présentation egui seule, pas de Game.' },
+  { n:4, secs:10, name:'4 · Menu réel sans avion, monde ni fetch', desc:'Game + menu egui réel, avion vide, streaming et fetch menu coupés.' },
+  { n:5, secs:10, name:'5 · + avion réel', desc:'Une variable : génération et upload GPU du C172.' },
+  { n:6, secs:10, name:'6 · + fetch assets menu', desc:'Une variable : groupe world, still avion, paint, pendant le menu.' },
+  { n:7, secs:15, name:'7 · + streaming monde (= v8 + garde bake)', desc:'Une variable : world.update, tuiles, uploads, night-lights 26 Mo. Reproduction v8.' },
+  { n:8, secs:15, name:'8 · Streaming + première frame pacée', desc:'Une variable vs 7 : première frame par le pacer, pas synchrone.' },
+  { n:9, secs:15, name:'9 · Correctif : pas de streaming au menu minimal', desc:'Une variable vs 8 : world.update coupé au menu. Le correctif candidat.' }
+];
+var DIAG2_KEY = 'fable-diag-diag2';
+function diag2Results() { try { return JSON.parse(localStorage.getItem(DIAG2_KEY) || '{}'); } catch (e) { return {}; } }
+function diag2Save(r) { try { localStorage.setItem(DIAG2_KEY, JSON.stringify(r)); } catch (e) {} }
+function diag2Esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function diag2VerdictLine(r) {
+  if (!r) return '<span style="color:#7e95b4">en attente</span>';
+  var cls = r.verdict === 'OK' ? '#5ee08a' : (r.verdict === 'DÉGRADÉ' ? '#ffd166' : '#ff8a7a');
+  return '<span style="color:' + cls + ';font-weight:800">' + diag2Esc(r.verdict) + '</span> · ' +
+    r.frames + ' frames · ' + r.fps + ' fps · tenue ' + r.hold + ' s · boot ' + r.boot + ' s · rAF ' + r.raf +
+    (r.error ? ' · ' + diag2Esc(r.error.slice(0, 130)) : '');
+}
+function diag2Hud() {
+  var hud = document.createElement('div');
+  hud.id = 'diag2hud';
+  hud.style.cssText = 'position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;pointer-events:none;padding:12px 16px;font-family:system-ui,sans-serif';
+  hud.innerHTML =
+    '<div style="background:rgba(6,12,24,.86);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 16px">' +
+    '<div style="font-size:14px;font-weight:800;letter-spacing:.14em;color:#6aa8ff">DIAG2 · VRAI JEU · 18/12/2026</div>' +
+    '<div id="d2name" style="font-size:clamp(24px,4.4vw,40px);font-weight:800;line-height:1.12"></div>' +
+    '<div id="d2desc" style="font-size:clamp(14px,2.1vw,19px);color:#b9cbe4"></div>' +
+    '<div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;font-variant-numeric:tabular-nums">' +
+    '<div><b id="d2frames" style="display:block;font-size:clamp(28px,4.6vw,48px);line-height:1">0</b><span style="font-size:13px;font-weight:700;color:#8fa8c4">FRAMES PRÉSENTÉES</span></div>' +
+    '<div><b id="d2fps" style="display:block;font-size:clamp(28px,4.6vw,48px);line-height:1">—</b><span style="font-size:13px;font-weight:700;color:#8fa8c4">FPS</span></div>' +
+    '<div><b id="d2raf" style="display:block;font-size:clamp(28px,4.6vw,48px);line-height:1">0</b><span style="font-size:13px;font-weight:700;color:#8fa8c4">RAF JS</span></div>' +
+    '<div><b id="d2hold" style="display:block;font-size:clamp(28px,4.6vw,48px);line-height:1">—</b><span style="font-size:13px;font-weight:700;color:#8fa8c4">TENUE / RESTE</span></div></div>' +
+    '<div id="d2step" style="margin-top:8px;font-size:16px;color:#c4d3e6"></div>' +
+    '<div id="d2config" style="margin-top:4px;font-family:ui-monospace,monospace;font-size:12.5px;color:#9db4d0;word-break:break-word"></div>' +
+    '<div id="d2error" style="margin-top:6px;font-size:16px;font-weight:700;color:#ff8a7a;word-break:break-word"></div></div>' +
+    '<div style="flex:1"></div>' +
+    '<div id="d2results" style="background:rgba(6,12,24,.86);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 16px;font-size:clamp(13px,1.9vw,17px);line-height:1.45;font-variant-numeric:tabular-nums"></div>';
+  document.body.appendChild(hud);
+  return hud;
+}
+function diag2RenderResults(current) {
+  var r = diag2Results();
+  document.getElementById('d2results').innerHTML = DIAG2_STAGES.map(function (s) {
+    return '<div>' + (s.n === current ? '▶ ' : '') + '<b>' + s.n + '</b> ' + diag2VerdictLine(r[s.n]) + '</div>';
+  }).join('');
+}
+function diag2Card(title, bodyHtml, btnLabel, onBtn) {
+  diag2Hud();
+  document.getElementById('d2name').textContent = title;
+  document.getElementById('d2results').innerHTML = bodyHtml;
+  var b = document.createElement('button');
+  b.textContent = btnLabel;
+  b.style.cssText = 'pointer-events:auto;position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);z-index:50;padding:20px 38px;border-radius:16px;border:0;background:#2e7df6;color:#fff;font-size:24px;font-weight:800;cursor:pointer;touch-action:manipulation';
+  b.addEventListener('click', onBtn);
+  document.body.appendChild(b);
+}
+function diag2Run() {
+  var p = params.get('diag2');
+  if (!p) return false;
+  if (p === 'run') {
+    loadingEl.style.display = 'none';
+    diag2Card('Sonde diag2 — vrai jeu',
+      '<p style="font-size:19px;line-height:1.55">9 étages automatiques dans le vrai jeu, environ 3 minutes.<br>Tablette en paysage, ne touche à rien pendant la séquence.<br>À la fin : capture du tableau complet.</p>',
+      'Lancer diag2', function () {
+        diag2Save({});
+        location.href = location.pathname + '?v=diag2&diag2=1&auto=1';
+      });
+    return true;
+  }
+  if (p === 'done') {
+    loadingEl.style.display = 'none';
+    var r = diag2Results();
+    var lines = DIAG2_STAGES.map(function (s) {
+      return '<div><b>' + diag2Esc(s.name) + '</b><br>' + diag2VerdictLine(r[s.n]) + '</div>';
+    }).join('');
+    diag2Card('Diag2 terminée — capture cet écran', lines, 'Copier le résultat', function () {
+      var txt = 'DIAG2 FableFlight 18/12/2026\n' + DIAG2_STAGES.map(function (s) {
+        var x = r[s.n];
+        return x ? (s.name + ' : ' + x.verdict + ' · ' + x.frames + ' frames · ' + x.fps + ' fps · tenue ' + x.hold + ' s · boot ' + x.boot + ' s · rAF ' + x.raf + (x.error ? ' · ' + x.error : '') + (x.config ? ' · ' + x.config : '')) : (s.name + ' : manquant');
+      }).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    });
+    return true;
+  }
+  var n = parseInt(p, 10);
+  var stage = DIAG2_STAGES.filter(function (s) { return s.n === n; })[0];
+  if (!stage || params.get('auto') !== '1') return false;
+  diag2Hud();
+  document.getElementById('d2name').textContent = stage.name;
+  document.getElementById('d2desc').textContent = stage.desc;
+  diag2RenderResults(n);
+  var t0 = performance.now(), reachedAt = 0, framesAtReach = 0, raf = 0, rafAtReach = 0, ticks = 0;
+  var last = null, finished = false;
+  function rafLoop() { raf++; if (!finished) requestAnimationFrame(rafLoop); }
+  requestAnimationFrame(rafLoop);
+  function finish(verdict, error) {
+    if (finished) return; finished = true;
+    var now = performance.now();
+    var hold = reachedAt ? (now - reachedAt) / 1000 : 0;
+    var frames = last ? Math.max(0, last.frames - framesAtReach) : 0;
+    if (n <= 2) frames = raf - rafAtReach;
+    var fps = hold > 0.5 ? Math.round(frames / hold * 10) / 10 : 0;
+    var r = diag2Results();
+    r[n] = { verdict: verdict, frames: frames, fps: fps,
+      hold: Math.round(hold * 10) / 10,
+      boot: Math.round(((reachedAt || now) - t0) / 100) / 10,
+      raf: raf - rafAtReach, error: error || (last && last.error) || '',
+      config: (last && last.config) || '', step: (last && last.step) || '' };
+    diag2Save(r);
+    diag2RenderResults(n);
+    setTimeout(function () {
+      location.href = location.pathname + (n >= 9 ? '?v=diag2&diag2=done' : '?v=diag2&diag2=' + (n + 1) + '&auto=1');
+    }, 900);
+  }
+  var iv = setInterval(function () {
+    ticks++;
+    var now = performance.now();
+    try { last = window.__fableDiag ? JSON.parse(window.__fableDiag) : last; } catch (e) {}
+    if (n === 1 && !reachedAt) { reachedAt = now; rafAtReach = raf; }
+    if (last && last.reached && !reachedAt) { reachedAt = now; framesAtReach = last.frames; rafAtReach = raf; }
+    var frames = n <= 2 ? raf - rafAtReach : (last ? Math.max(0, last.frames - framesAtReach) : 0);
+    var hold = reachedAt ? (now - reachedAt) / 1000 : 0;
+    document.getElementById('d2frames').textContent = frames;
+    document.getElementById('d2fps').textContent = hold > 0.5 ? Math.round(frames / hold) : '—';
+    document.getElementById('d2raf').textContent = raf - rafAtReach;
+    document.getElementById('d2hold').textContent = reachedAt ?
+      hold.toFixed(1).replace('.', ',') + ' / ' + Math.max(0, stage.secs - hold).toFixed(0) + ' s' :
+      'boot ' + ((now - t0) / 1000).toFixed(0) + ' s';
+    if (last) {
+      document.getElementById('d2step').textContent = last.step || '';
+      if (last.config) document.getElementById('d2config').textContent = last.config;
+      document.getElementById('d2error').textContent = last.error || '';
+    }
+    if (last && last.lost) { clearInterval(iv); setTimeout(function () { finish('DEVICE LOST'); }, 1200); return; }
+    if (!reachedAt && now - t0 > 4000 && errorEl.style.display === 'flex') { clearInterval(iv); finish('BOOT ERREUR', last ? (last.error || last.step) : 'écran erreur shell'); return; }
+    if (!reachedAt && now - t0 > 60000) { clearInterval(iv); finish('BOOT TIMEOUT', last ? last.step : 'aucun heartbeat Rust'); return; }
+    if (reachedAt && hold >= stage.secs) {
+      clearInterval(iv);
+      var fps = frames / hold;
+      if (n <= 2) finish(ticks >= hold * 4 ? 'OK' : 'AFFAMÉ');
+      else finish(fps >= 15 && frames >= 100 ? 'OK' : (fps >= 5 && frames >= 40 ? 'DÉGRADÉ' : 'AFFAMÉ'));
+    }
+  }, 200);
+  return n === 1; /* stage 1: shell only, loadGame must not import wasm */
+}
+var DIAG2_SHELL_ONLY = diag2Run();
+
 resizeCanvas();
-loadGame();
+if (!DIAG2_SHELL_ONLY) loadGame();
 </script>
 </body>
 </html>
