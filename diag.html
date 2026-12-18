@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<title>FableFlight — sonde étagée diag1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #0a1220; color: #eef3fb;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+    pointer-events: none; padding: 14px 18px; }
+  #top { background: rgba(6,12,24,.82); border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px; padding: 14px 18px; }
+  #version { font-size: 15px; font-weight: 800; letter-spacing: .14em; color: #6aa8ff; }
+  #stageName { font-size: clamp(26px, 4.6vw, 44px); font-weight: 800; line-height: 1.12; margin-top: 2px; }
+  #stageDesc { font-size: clamp(15px, 2.2vw, 20px); color: #b9cbe4; margin-top: 4px; }
+  #big { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 10px;
+    font-variant-numeric: tabular-nums; }
+  #big div b { display: block; font-size: clamp(30px, 5vw, 52px); line-height: 1; }
+  #big div span { font-size: 14px; font-weight: 700; letter-spacing: .08em; color: #8fa8c4; }
+  #config { margin-top: 10px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.45; color: #9db4d0; word-break: break-word; }
+  #error { margin-top: 8px; font-size: 17px; font-weight: 700; color: #ff8a7a; word-break: break-word; }
+  #spacer { flex: 1; }
+  #results { background: rgba(6,12,24,.86); border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px; padding: 12px 16px; font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.5; font-variant-numeric: tabular-nums; }
+  #results .ok { color: #5ee08a; font-weight: 800; }
+  #results .bad { color: #ff8a7a; font-weight: 800; }
+  #results .mid { color: #ffd166; font-weight: 800; }
+  #results .wait { color: #7e95b4; }
+  #center { position: fixed; inset: 0; z-index: 20; display: none; align-items: center;
+    justify-content: center; padding: 24px; background: rgba(6,12,24,.72); }
+  #card { max-width: 880px; width: 100%; background: #101e33; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px; padding: 30px; text-align: center; }
+  #card h1 { font-size: clamp(30px, 5.5vw, 50px); line-height: 1.1; }
+  #card p { font-size: clamp(17px, 2.6vw, 22px); line-height: 1.55; color: #c4d3e6; margin-top: 14px; }
+  .btn { pointer-events: auto; display: inline-block; margin: 22px 6px 0; padding: 18px 34px;
+    border-radius: 16px; border: 0; background: #2e7df6; color: #fff;
+    font-size: 22px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .btn.secondary { background: rgba(255,255,255,.12); }
+  #finalTable { text-align: left; margin-top: 18px; font-size: clamp(15px, 2.3vw, 20px); line-height: 1.6;
+    font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div id="top">
+    <div id="version">SONDE ÉTAGÉE · DIAG1 · 18/12/2026</div>
+    <div id="stageName">Préparation…</div>
+    <div id="stageDesc"></div>
+    <div id="big">
+      <div><b id="frames">0</b><span>FRAMES PRÉSENTÉES</span></div>
+      <div><b id="fps">—</b><span>FPS MOYEN</span></div>
+      <div><b id="elapsed">0,0 s</b><span>TEMPS ÉTAPE</span></div>
+      <div><b id="remain">—</b><span>RESTE</span></div>
+    </div>
+    <div id="config"></div>
+    <div id="error"></div>
+  </div>
+  <div id="spacer"></div>
+  <div id="results"></div>
+</div>
+<div id="center"><div id="card">
+  <h1 id="cardTitle">Sonde FableFlight</h1>
+  <div id="cardBody"></div>
+  <div id="cardBtns"></div>
+</div></div>
+
+<script>
+'use strict';
+/* Sonde étagée diag1 — un seul lien, séquence automatique.
+   Chaque étage = chargement de page frais : si un étage tue le GPU,
+   les résultats déjà obtenus sont dans localStorage et l'étage suivant
+   repart sur une page neuve. À la fin : capture d'écran du tableau. */
+var VERSION = 'diag1';
+var KEY = 'fable-diag-' + VERSION;
+var params = new URLSearchParams(location.search);
+
+/* Étages : A-F isolent la stack, G-L changent UNE variable de F.
+   opts transmis au Rust : format/size/present/alpha/device/cap30/residue. */
+var STAGES = [
+  { id:'A', name:'A · Triangle JS direct (référence saine)', kind:'js-ref', secs:10,
+    desc:'WebGPU JS pur, device par défaut, format préféré natif — le test qui tenait (3990 frames).' },
+  { id:'B', name:'B · JS direct + device/format du jeu', kind:'js-game', secs:10,
+    desc:'Même triangle JS, mais limites/features du jeu + Bgra8Unorm forcé.' },
+  { id:'C', name:'C · wgpu wasm seul (sans winit, sans egui)', kind:'wgpu', secs:10,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=0;residue=0',
+    desc:'wgpu 30.0.1, même device/surface que le jeu, boucle rAF JS.' },
+  { id:'D', name:'D · wgpu + winit (boucle du jeu)', kind:'winit', secs:10,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=1;residue=0',
+    desc:'+ winit 0.30.13 : canvas, ResizeObserver, pacer 30 fps WaitUntil, 1re frame hors rAF.' },
+  { id:'E', name:'E · wgpu + winit + egui menu minimal', kind:'egui', secs:10,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=1;residue=0',
+    desc:'+ egui 0.37, polices du jeu, menu minimal répliqué (dégradé, étoiles, globe, cartes).' },
+  { id:'F', name:'F · E + réplique du boot restant v8', kind:'egui', secs:15,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=1;residue=1;bake=1',
+    desc:'+ textures fixes, targets 0,42, layouts, bind groups, buffers, ~70 pipelines dummy, créés avant la 1re frame.' },
+  { id:'G', name:'G · F mais format natif préféré', kind:'egui', secs:8,
+    opts:'format=native;size=dpr;present=autovsync;alpha=auto;device=game;cap30=1;residue=1;bake=1',
+    desc:'Une seule variable vs F : caps[0] au lieu de Bgra8Unorm forcé.' },
+  { id:'H', name:'H · F mais canvas taille CSS (sans DPR)', kind:'egui', secs:8,
+    opts:'format=bgra;size=css;present=autovsync;alpha=auto;device=game;cap30=1;residue=1;bake=1',
+    desc:'Une seule variable vs F : surface CSS au lieu de CSS×DPR.' },
+  { id:'I', name:'I · F mais present AutoNoVsync', kind:'egui', secs:8,
+    opts:'format=bgra;size=dpr;present=autonovsync;alpha=auto;device=game;cap30=1;residue=1;bake=1',
+    desc:'Une seule variable vs F : AutoNoVsync (web wgpu : Fifo dans les deux cas, à prouver).' },
+  { id:'J', name:'J · F mais alpha PreMultiplied', kind:'egui', secs:8,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=premultiplied;device=game;cap30=1;residue=1;bake=1',
+    desc:'Une seule variable vs F : alpha premultiplied au lieu de Auto→Opaque.' },
+  { id:'K', name:'K · F mais device par défaut', kind:'egui', secs:8,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=default;cap30=1;residue=1;bake=1',
+    desc:'Une seule variable vs F : limites/features par défaut, pas de timestamp-query.' },
+  { id:'L', name:'L · F mais sans pacer 30 fps', kind:'egui', secs:8,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=0;residue=1;bake=1',
+    desc:'Une seule variable vs F : boucle Poll/rAF libre, pas de WaitUntil.' },
+  { id:'M', name:'M · F mais sans le bake impostor invalide', kind:'egui', secs:8,
+    opts:'format=bgra;size=dpr;present=autovsync;alpha=auto;device=game;cap30=1;residue=1;bake=0',
+    desc:'Une seule variable vs F : pas de submit de bake dummy invalide avant la 1re frame.' }
+];
+
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+}
+function saveResults(r) {
+  try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function verdict(r) {
+  if (!r) return '<span class="wait">en attente</span>';
+  var cls = r.verdict === 'OK' ? 'ok' : (r.verdict === 'DÉGRADÉ' ? 'mid' : 'bad');
+  return '<span class="' + cls + '">' + esc(r.verdict) + '</span> · ' + r.frames +
+    ' frames · ' + r.fps + ' fps · ' + r.elapsed + ' s' +
+    (r.error ? ' · ' + esc(r.error.slice(0, 110)) : '');
+}
+function renderResults(currentId) {
+  var results = loadResults();
+  var html = STAGES.map(function (s) {
+    var mark = s.id === currentId ? '▶ ' : '';
+    return '<div>' + mark + '<b>' + s.id + '</b> ' + verdict(results[s.id]) + '</div>';
+  }).join('');
+  document.getElementById('results').innerHTML = html;
+}
+
+var canvas = document.getElementById('game');
+function setHud(stage, frames, elapsed, config, error, fpsOverride) {
+  document.getElementById('stageName').textContent = stage.name;
+  document.getElementById('stageDesc').textContent = stage.desc;
+  document.getElementById('frames').textContent = frames;
+  document.getElementById('fps').textContent =
+    fpsOverride != null ? Math.round(fpsOverride) : (elapsed > 0.5 ? Math.round(frames / elapsed) : '—');
+  document.getElementById('elapsed').textContent = elapsed.toFixed(1).replace('.', ',') + ' s';
+  document.getElementById('remain').textContent =
+    Math.max(0, stage.secs - elapsed).toFixed(0) + ' s';
+  if (config) document.getElementById('config').textContent = config;
+  document.getElementById('error').textContent = error || '';
+}
+
+/* ---------------------------------------------------------- étages JS */
+var TRI = '@vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f { var p = array(vec2f(0.0,0.6), vec2f(-0.6,-0.5), vec2f(0.6,-0.5)); return vec4f(p[i], 0.0, 1.0); } @fragment fn fs() -> @location(0) vec4f { return vec4f(0.18,0.49,0.96,1.0); }';
+
+async function runJsStage(stage, report) {
+  var state = { frames: 0, lost: false, error: '', config: '' };
+  try {
+    if (!navigator.gpu) throw new Error('navigator.gpu absent (contexte non sécurisé ?)');
+    var adapter, device, fmt;
+    if (stage.kind === 'js-ref') {
+      adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) throw new Error('aucun adapter');
+      device = await adapter.requestDevice();
+      fmt = navigator.gpu.getPreferredCanvasFormat();
+      state.config = 'JS direct · adapter défaut · device défaut · format préféré ' + fmt + ' · alpha opaque';
+    } else {
+      adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+      if (!adapter) throw new Error('aucun adapter');
+      var al = adapter.limits;
+      var requiredLimits = {};
+      for (var k in al) { try { requiredLimits[k] = al[k]; } catch (e) {} }
+      requiredLimits.maxTextureDimension2D = Math.min(al.maxTextureDimension2D, 16384);
+      requiredLimits.maxSampledTexturesPerShaderStage =
+        al.maxSampledTexturesPerShaderStage < 27 ? 16 :
+        Math.max(27, Math.min(64, al.maxSampledTexturesPerShaderStage));
+      requiredLimits.maxStorageBuffersPerShaderStage =
+        Math.max(8, Math.min(16, al.maxStorageBuffersPerShaderStage));
+      requiredLimits.maxStorageTexturesPerShaderStage =
+        Math.max(4, Math.min(8, al.maxStorageTexturesPerShaderStage));
+      requiredLimits.maxSamplersPerShaderStage =
+        Math.max(16, Math.min(32, al.maxSamplersPerShaderStage));
+      requiredLimits.maxBufferSize = Math.min(al.maxBufferSize, 268435456);
+      requiredLimits.maxStorageBufferBindingSize = Math.min(al.maxStorageBufferBindingSize, 134217728);
+      requiredLimits.maxUniformBufferBindingSize = Math.min(al.maxUniformBufferBindingSize, 65536);
+      var requiredFeatures = adapter.features.has('timestamp-query') ? ['timestamp-query'] : [];
+      device = await adapter.requestDevice({ requiredLimits: requiredLimits, requiredFeatures: requiredFeatures });
+      fmt = 'bgra8unorm';
+      state.config = 'JS direct · high-performance · limites jeu (sampled ' +
+        requiredLimits.maxSampledTexturesPerShaderStage + ', adapter ' +
+        al.maxSampledTexturesPerShaderStage + ') · features ' +
+        (requiredFeatures.join(',') || 'aucune') + ' · format forcé bgra8unorm (préféré ' +
+        navigator.gpu.getPreferredCanvasFormat() + ') · alpha opaque';
+    }
+    var info = adapter.info || {};
+    state.config += ' · GPU ' + [info.vendor, info.architecture, info.description].filter(Boolean).join(' ');
+    device.lost.then(function (i) {
+      state.lost = true;
+      state.error = 'device lost (' + i.reason + ') : ' + i.message;
+    });
+    device.addEventListener('uncapturederror', function (e) {
+      if (!state.error) state.error = 'uncaptured: ' + (e.error && e.error.message ? e.error.message : e.error);
+    });
+    var ctx = canvas.getContext('webgpu');
+    canvas.width = Math.max(1, Math.round(innerWidth * devicePixelRatio));
+    canvas.height = Math.max(1, Math.round(innerHeight * devicePixelRatio));
+    state.config += ' · canvas ' + canvas.width + 'x' + canvas.height +
+      ' CSS ' + innerWidth + 'x' + innerHeight + ' DPR ' + devicePixelRatio;
+    ctx.configure({ device: device, format: fmt, alphaMode: 'opaque' });
+    var mod = device.createShaderModule({ code: TRI });
+    var pipe = device.createRenderPipeline({
+      layout: 'auto',
+      vertex: { module: mod, entryPoint: 'vs' },
+      fragment: { module: mod, entryPoint: 'fs', targets: [{ format: fmt }] },
+      primitive: { topology: 'triangle-list' }
+    });
+    var t0 = performance.now();
+    function frame() {
+      if (!state.lost) {
+        var enc = device.createCommandEncoder();
+        var rp = enc.beginRenderPass({ colorAttachments: [{
+          view: ctx.getCurrentTexture().createView(), loadOp: 'clear',
+          clearValue: { r: 0.012, g: 0.03, b: 0.07, a: 1 }, storeOp: 'store' }] });
+        rp.setPipeline(pipe); rp.draw(3); rp.end();
+        device.queue.submit([enc.finish()]);
+        state.frames++;
+      }
+      report(state, (performance.now() - t0) / 1000);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  } catch (e) {
+    state.error = String(e && e.message ? e.message : e);
+    state.lost = true;
+    report(state, 0);
+  }
+  return state;
+}
+
+/* -------------------------------------------------------- étages wasm */
+async function runWasmStage(stage, report) {
+  var state = { frames: 0, lost: false, error: '', config: 'chargement wasm…' };
+  var t0 = performance.now();
+  try {
+    /* Le shell du jeu demande d'abord un adapter JS diagnostic (sans device),
+       puis le Rust en demande un second : on réplique la séquence. */
+    if (navigator.gpu) { try { await navigator.gpu.requestAdapter(); } catch (e) {} }
+    var mod = await import('./diag-pkg/fableflight_probe.js?v=' + VERSION);
+    await mod.default({ module_or_path: './diag-pkg/fableflight_probe_bg.wasm?v=' + VERSION });
+    if (stage.kind === 'wgpu') mod.start_wgpu(stage.opts);
+    else mod.start_winit(stage.kind, stage.opts);
+  } catch (e) {
+    state.error = 'wasm: ' + String(e && e.message ? e.message : e);
+    state.lost = true;
+    report(state, 0);
+    return state;
+  }
+  setInterval(function () {
+    try {
+      var raw = window.__probeState;
+      if (raw) {
+        var s = JSON.parse(raw);
+        state.frames = s.frames; state.lost = !!s.lost;
+        state.error = s.error || ''; state.config = s.config || state.config;
+        state.skipped = s.skipped;
+      }
+    } catch (e) {}
+    report(state, (performance.now() - t0) / 1000);
+  }, 200);
+  return state;
+}
+
+/* ------------------------------------------------------------- pilote */
+function showCard(title, bodyHtml, buttons) {
+  document.getElementById('center').style.display = 'flex';
+  document.getElementById('cardTitle').textContent = title;
+  document.getElementById('cardBody').innerHTML = bodyHtml;
+  var box = document.getElementById('cardBtns');
+  box.innerHTML = '';
+  buttons.forEach(function (b) {
+    var btn = document.createElement('button');
+    btn.className = 'btn' + (b.secondary ? ' secondary' : '');
+    btn.textContent = b.label;
+    btn.addEventListener('click', b.onClick);
+    box.appendChild(btn);
+  });
+}
+
+function gotoStage(i) {
+  location.href = location.pathname + '?v=' + VERSION + '&stage=' + i + '&auto=1';
+}
+
+async function runStage(i) {
+  var stage = STAGES[i];
+  renderResults(stage.id);
+  setHud(stage, 0, 0, '', '');
+  var latest = { frames: 0, lost: false, error: '', config: '' };
+  var elapsed = 0;
+  var lostAt = null;
+  var firstFrameAt = null;
+  function report(state, el) {
+    latest = state; elapsed = el;
+    if (state.lost && lostAt === null) lostAt = el;
+    if (state.frames > 0 && firstFrameAt === null) firstFrameAt = el;
+    var denom = firstFrameAt === null ? el : Math.max(el - firstFrameAt, 0.1);
+    setHud(stage, state.frames, el, state.config, state.error,
+      firstFrameAt === null ? null : state.frames / denom);
+  }
+  if (stage.kind.indexOf('js-') === 0) await runJsStage(stage, report);
+  else await runWasmStage(stage, report);
+
+  /* Attendre la durée de l'étage, ou sortir 1,5 s après un device lost
+     (le temps de capturer la raison exacte). */
+  await new Promise(function (resolve) {
+    var iv = setInterval(function () {
+      if (elapsed >= stage.secs || (lostAt !== null && elapsed >= lostAt + 1.5 && elapsed > 2)) {
+        clearInterval(iv); resolve();
+      }
+    }, 200);
+  });
+
+  var denom = firstFrameAt === null ? elapsed : Math.max(elapsed - firstFrameAt, 0.1);
+  var fps = denom > 0 ? latest.frames / denom : 0;
+  var verdict = latest.lost ? 'DEVICE LOST'
+    : (fps >= 15 && latest.frames >= 100 ? 'OK'
+      : (fps >= 5 && latest.frames >= 40 ? 'DÉGRADÉ' : 'AFFAMÉ'));
+  var results = loadResults();
+  results[stage.id] = {
+    verdict: verdict,
+    frames: latest.frames,
+    fps: Math.round(fps * 10) / 10,
+    elapsed: Math.round(elapsed * 10) / 10,
+    error: latest.error || '',
+    config: latest.config || '',
+    skipped: latest.skipped || 0
+  };
+  saveResults(results);
+  renderResults(stage.id);
+  document.getElementById('stageDesc').textContent =
+    'Étape ' + stage.id + ' terminée : ' + verdict + ' — étape suivante dans 2 s…';
+  setTimeout(function () {
+    if (i + 1 < STAGES.length) gotoStage(i + 1);
+    else showFinal();
+  }, 2000);
+}
+
+function showFinal() {
+  var results = loadResults();
+  var rows = STAGES.map(function (s) {
+    return '<div><b>' + s.id + '</b> ' + esc(s.name.slice(4)) + '<br>' + verdict(results[s.id]) + '</div>';
+  }).join('');
+  showCard('Sonde terminée — capture cet écran',
+    '<p>Envoie une capture de tout l’écran. Le premier étage qui casse ' +
+    'désigne le coupable ; les variantes G-M disent quel réglage le répare.</p>' +
+    '<div id="finalTable">' + rows + '</div>',
+    [
+      { label: 'Copier le résultat', onClick: function () {
+          var text = 'SONDE FABLEFLIGHT ' + VERSION + '\n' + STAGES.map(function (s) {
+            var r = results[s.id];
+            return r ? s.id + ' ' + r.verdict + ' ' + r.frames + ' frames ' + r.fps +
+              ' fps ' + r.elapsed + 's ' + (r.error || '') + ' [' + (r.config || '') + ']'
+              : s.id + ' manquant';
+          }).join('\n');
+          if (navigator.clipboard) navigator.clipboard.writeText(text);
+        } },
+      { label: 'Recommencer', secondary: true, onClick: function () {
+          localStorage.removeItem(KEY); gotoStage(0);
+        } }
+    ]);
+  renderResults(null);
+}
+
+/* ---------------------------------------------------------------- boot */
+(function boot() {
+  var stageParam = params.get('stage');
+  if (stageParam === null) {
+    renderResults(null);
+    setHud({ name: 'Sonde étagée FableFlight', desc: '', secs: 0 }, 0, 0, '', '');
+    showCard('Sonde étagée FableFlight',
+      '<p>13 étapes automatiques, environ <b>2 minutes</b>. Ne touche à rien ' +
+      'pendant le test, garde l’écran allumé, tablette en paysage.</p>' +
+      '<p>Chaque étape isole une couche : triangle JS → device du jeu → wgpu → ' +
+      'winit → egui → boot restant → 7 variantes d’un seul réglage. ' +
+      'À la fin, capture l’écran du tableau.</p>',
+      [{ label: 'Lancer la sonde', onClick: function () {
+          localStorage.removeItem(KEY); gotoStage(0);
+        } }]);
+    return;
+  }
+  var i = parseInt(stageParam, 10);
+  if (isNaN(i) || i < 0 || i >= STAGES.length) { showFinal(); return; }
+  runStage(i);
+})();
+</script>
+</body>
+</html>
