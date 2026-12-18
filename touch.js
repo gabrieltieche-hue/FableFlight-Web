@@ -287,7 +287,7 @@
     zone.addEventListener('pointerdown', function (e) {
       if (stickId !== null) return;
       stickId = e.pointerId; cx = e.clientX; cy = e.clientY;
-      zone.setPointerCapture(e.pointerId);
+      try { zone.setPointerCapture(e.pointerId); } catch (err) {}
       var r = zone.getBoundingClientRect();
       base.style.display = 'block'; hint.style.display = 'none';
       base.style.left = (cx - r.left) + 'px'; base.style.top = (cy - r.top) + 'px';
@@ -318,7 +318,7 @@
       tknob.textContent = pct + ' %';
     }
     tw.addEventListener('pointerdown', function (e) {
-      thrId = e.pointerId; tw.setPointerCapture(e.pointerId);
+      thrId = e.pointerId; try { tw.setPointerCapture(e.pointerId); } catch (err) {}
       state.throttleActive = true; updateActive(); throttleFromEvent(e); e.preventDefault();
     });
     tw.addEventListener('pointermove', function (e) {
@@ -333,7 +333,7 @@
     function holdButton(btn, on, off) {
       var id = null;
       btn.addEventListener('pointerdown', function (e) {
-        id = e.pointerId; btn.setPointerCapture(e.pointerId);
+        id = e.pointerId; try { btn.setPointerCapture(e.pointerId); } catch (err) {}
         btn.classList.add('on'); buttonsDown++; updateActive(); on(); state._emit(); e.preventDefault();
       });
       ['pointerup', 'pointercancel'].forEach(function (t) {
@@ -367,6 +367,14 @@
     tapButton(bEnter, function () { state.enter++; tapKey('Enter'); });
     tapButton(bQuick, function () {
       state.quickStart++;
+      /* v10: a tap is never mute — immediate visible feedback, the
+         Rust prep overlay takes over from here. */
+      bQuick.innerHTML = '⏳ Préparation du vol…<small>C172 · piste Cannes</small>';
+      bQuick.classList.add('on');
+      if (window.FableShell && FableShell.showPrep) {
+        FableShell.setProgress(0.05, 'Préparation du vol…');
+        FableShell.showPrep();
+      }
       if (!state.analog) tapKey('Enter'); // secours vieux wasm : avancer le menu
     });
 
@@ -403,6 +411,10 @@
       state.mode = m;
       if (changed) {
         forced = false; manualHidden = false;
+        if (m === 'menu') {
+          bQuick.innerHTML = '▶ Vol rapide<small>C172 · piste Cannes</small>';
+          bQuick.classList.remove('on');
+        }
         if (m !== 'fly') {
           releaseAllKeys();
           state.pitch = state.roll = state.rudder = 0;
